@@ -193,7 +193,7 @@ export default function VacationSection() {
                 rel="noopener noreferrer"
                 className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full font-semibold uppercase whitespace-nowrap text-[#103430] bg-[#FFF6F6] hover:bg-white border border-white shadow-[0_6px_22px_rgba(0,0,0,0.25)] hover:shadow-[0_12px_36px_rgba(255,255,255,0.4)] hover:-translate-y-1 hover:scale-[1.03] active:translate-y-0 active:scale-95 transition-all duration-300 px-7 sm:px-9 py-3 sm:py-3.5 text-xs sm:text-sm tracking-[0.16em] cursor-pointer select-none overflow-hidden text-center"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
-                aria-label="Book Your Stay at Oren Kasauli"
+                aria-label="Book Your Stay at OREN Kasauli"
               >
                 {/* Specular Shimmer Sweep Effect */}
                 <span

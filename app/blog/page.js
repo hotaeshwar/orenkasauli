@@ -5,7 +5,7 @@ import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import BlogSection from "@/components/BlogSection";
 
-const TYPEWRITER_TEXT = "Kasauli Travel Blog";
+const TYPEWRITER_TEXT = "Explore Kasauli";
 
 export default function BlogPage() {
   // Looping Typewriter Effect for the top section (writes, pauses, erases, and repeats)
@@ -54,7 +54,7 @@ export default function BlogPage() {
         <div className="absolute inset-0 z-0 select-none overflow-hidden pointer-events-none" aria-hidden="true">
           <Image
             src="/images/gallery/topimage.jpg"
-            alt="Oren Kasauli Blog Banner"
+            alt="OREN Kasauli Blog Banner"
             fill
             priority
             sizes="100vw"

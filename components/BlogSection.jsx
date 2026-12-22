@@ -72,13 +72,13 @@ export const BLOG_POSTS = [
       "Location: Kasauli Railway Station",
       "Start Point/End Point: The train leaves from Dharampur Railway station and drop at Barog Railway station which is a 1 hour memorable journey amidst Pine Forest and long tunnels. Depending on the variant selected taking a trip on the historic UNESCO World Heritage declared in 2008, Kalka-Shimla toy train is like traveling back in time.",
       "The railway built by the British in 1903 to provide access to the summer capital of Shimla and is one of the most scenic train journeys in India. It enlivens passengers as it gradually winds its way steeply upwards along the narrow track, through the rugged mountain and pine forests. This toy train Kasauli is one of the three such trains still functioning, the other two in Ooty and Darjeeling. When you are in Kasauli you must not miss the toy train ride.",
-      "How to Reach Kasauli Toy Train Boarding Point?\nDharampur Railway Station is around 10 km away from Oren Kasauli. Either public or private transportation can be availed to reach the location.",
+      "How to Reach Kasauli Toy Train Boarding Point?\nDharampur Railway Station is around 10 km away from OREN Kasauli. Either public or private transportation can be availed to reach the location.",
     ],
     highlights: [
       { label: "Built In", value: "1903 by the British" },
       { label: "UNESCO Status", value: "World Heritage Inscribed in 2008" },
       { label: "Journey Route", value: "Dharampur to Barog (~1 Hour)" },
-      { label: "Distance from Oren", value: "Approx. 10 km to Dharampur Station" },
+      { label: "Distance from OREN", value: "Approx. 10 km to Dharampur Station" },
     ],
   },
   {
@@ -146,6 +146,72 @@ export const BLOG_POSTS = [
       { label: "Deity", value: "Baba Balak Nath (Devotee of Lord Shiva)" },
       { label: "Spiritual Belief", value: "Blessing for childless couples" },
       { label: "Vistas", value: "Sweeping views of Kasauli hills from compound" },
+    ],
+  },
+  {
+    id: "manki-point",
+    title: "MANKI POINT (HANUMAN TEMPLE)",
+    category: "Kasauli",
+    categoryUrl: "https://oren.co.in/category/kasauli/",
+    image: "/images/blog/manki-point.png",
+    alt: "Manki Point Highest Peak in Kasauli",
+    year: "Highest Peak",
+    readTime: "4 min read",
+    excerpt:
+      "Standing as the highest point in Kasauli at 2,100 meters, Manki Point offers breathtaking 360-degree views of the Sutlej river, Chandigarh plains, and snow-clad Himalayan peaks.",
+    fullContent: [
+      "Manki Point is the highest viewpoint in Kasauli and one of its most iconic spiritual and scenic landmarks. According to legend, Lord Hanuman rested his foot on this hill while carrying the Sanjeevani herb.",
+      "Located inside an Indian Air Force station compound, visitors can enjoy sweeping views of the winding Sutlej river, lush pine valleys, and distant snow-capped Dhauladhar ranges on clear mornings.",
+    ],
+    highlights: [
+      { label: "Elevation", value: "Approx. 2,100 meters (Highest Point)" },
+      { label: "Legend", value: "Sacred footprint site of Lord Hanuman" },
+      { label: "Views", value: "Chandigarh plains, Sutlej River & Dhauladhars" },
+      { label: "Note", value: "Cameras & phones restricted inside Air Force zone" },
+    ],
+  },
+  {
+    id: "mall-road-kasauli",
+    title: "MALL ROAD & HERITAGE MARKET",
+    category: "Kasauli",
+    categoryUrl: "https://oren.co.in/category/kasauli/",
+    image: "/images/blog/heritage-market.png",
+    alt: "Mall Road Heritage Market Kasauli",
+    year: "Colonial Charm",
+    readTime: "3 min read",
+    excerpt:
+      "Stroll along Kasauli's pedestrian-friendly Mall Road lined with colonial-era shops, warm bakeries, Tibetan handicrafts, and iconic local street delicacies.",
+    fullContent: [
+      "Divided into Upper Mall and Lower Mall, Kasauli's Heritage Market preserves the unhurried charm of a quiet British-era hill station with vehicle-free lanes shaded by towering deodars.",
+      "Visitors love exploring cozy Tibetan stalls for woollens and handicrafts, sampling famous hot bun-samosas and plum cakes from heritage bakeries, and browsing vintage bookshops.",
+    ],
+    highlights: [
+      { label: "Sections", value: "Upper Mall & Lower Mall" },
+      { label: "Famous For", value: "Bun-samosas, fruit wines & woollens" },
+      { label: "Atmosphere", value: "Pedestrian-friendly colonial walkway" },
+      { label: "Best Time", value: "Evening strolls & afternoon shopping" },
+    ],
+  },
+  {
+    id: "sanawar-pine-trails",
+    title: "SANAWAR & PINE HILLSIDE TRAILS",
+    category: "Kasauli",
+    categoryUrl: "https://oren.co.in/category/kasauli/",
+    image: "/images/blog/sanawar-trails.jpg",
+    alt: "Sanawar Pine Forest Trails near OREN Kasauli",
+    year: "Nature Escape",
+    readTime: "3 min read",
+    excerpt:
+      "Just steps from OREN Kasauli, the historic Sanawar ridge winds through fragrant chir-pine forests, mist-covered valleys, and tranquil mountain viewpoints.",
+    fullContent: [
+      "Sanawar is renowned for its serene pine-covered slopes, crisp Himalayan air, and timeless architectural heritage surrounded by untouched Shivalik greenery.",
+      "Guests staying at OREN Kasauli can step right into peaceful morning walks along the ridge, spotting Himalayan bulbuls and soaking in golden sunrise light over the valley.",
+    ],
+    highlights: [
+      { label: "Proximity", value: "Minutes from OREN Kasauli" },
+      { label: "Flora & Fauna", value: "Chir-pine forests & Himalayan birdlife" },
+      { label: "Best For", value: "Sunrise walks, photography & mindfulness" },
+      { label: "Vibe", value: "Quiet, uncrowded & pine-scented" },
     ],
   },
 ];

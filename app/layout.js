@@ -2,6 +2,7 @@ import { Cormorant_Garamond, Montserrat, Manrope } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
+import WhatsAppBot from "@/components/WhatsAppBot";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -25,9 +26,9 @@ const montserrat = Montserrat({
 });
 
 export const metadata = {
-  title: "Oren Kasauli — Luxury Resort in the Lap of Nature",
+  title: "OREN Kasauli — Luxury Resort in the Lap of Nature",
   description:
-    "Experience luxury in the lap of nature at Oren Kasauli hotel. High-end accommodation with breathtaking views of the Himalayan range in Himachal Pradesh.",
+    "Experience luxury in the lap of nature at OREN Kasauli hotel. High-end accommodation with breathtaking views of the Himalayan range in Himachal Pradesh.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -47,7 +48,7 @@ export default function RootLayout({ children }) {
       className={`${cormorant.variable} ${manrope.variable} ${montserrat.variable} antialiased`}
     >
       <head>
-        <link rel="preload" href="/images/deep-teal-logo.png" as="image" type="image/png" fetchPriority="high" />
+        <link rel="preload" href="/images/orenkasauli-logo.png" as="image" type="image/png" fetchPriority="high" />
       </head>
       <body
         suppressHydrationWarning
@@ -59,6 +60,7 @@ export default function RootLayout({ children }) {
           </div>
           <Footer />
         </SmoothScroll>
+        <WhatsAppBot />
       </body>
     </html>
   );

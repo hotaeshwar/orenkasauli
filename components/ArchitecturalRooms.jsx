@@ -706,7 +706,7 @@ export default function ArchitecturalRooms() {
                 </p>
               </div>
 
-              {/* The Oren Suites Narrative */}
+              {/* The OREN Suites Narrative */}
               <div className="p-4 sm:p-5 rounded-2xl bg-[#103430]/[0.05] border border-[#103430]/20 text-[#103430] text-xs sm:text-sm leading-relaxed">
                 <p className="font-serif text-sm sm:text-base font-medium mb-1 text-[#103430]" style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}>
                   Every Stay Has Its Own Story

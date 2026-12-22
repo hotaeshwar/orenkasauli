@@ -48,21 +48,21 @@ const GUEST_VIDEOS = [
     id: "guest2",
     src: "/videos/guests/guest2.mp4",
     title: "Scenic Balcony & Valley Memories",
-    city: "Oren Kasauli",
+    city: "OREN Kasauli",
     tag: "Guest Shoot",
   },
   {
     id: "guest1",
     src: "/videos/guests/guest1.mp4",
     title: "Unwinding in the Hills",
-    city: "Oren Kasauli",
+    city: "OREN Kasauli",
     tag: "Guest Shoot",
   },
   {
     id: "guest",
     src: "/videos/guests/guest.mp4",
     title: "Serene Mountain Getaway",
-    city: "Oren Kasauli",
+    city: "OREN Kasauli",
     tag: "Guest Shoot",
   },
 ];
@@ -98,7 +98,7 @@ const GALLERY_IMAGES = [
   {
     id: 1,
     src: "/images/gallery/galler1.jpeg",
-    alt: "Oren Kasauli Experience 1",
+    alt: "OREN Kasauli Experience 1",
     width: 1030,
     height: 773,
     caption: "Luxury Mountain Architecture",
@@ -106,7 +106,7 @@ const GALLERY_IMAGES = [
   {
     id: 2,
     src: "/images/gallery/galler2.jpeg",
-    alt: "Oren Kasauli Experience 2",
+    alt: "OREN Kasauli Experience 2",
     width: 1030,
     height: 773,
     caption: "Scenic Valley Balcony Horizon",
@@ -114,7 +114,7 @@ const GALLERY_IMAGES = [
   {
     id: 3,
     src: "/images/gallery/gallaer3.jpeg",
-    alt: "Oren Kasauli Experience 3",
+    alt: "OREN Kasauli Experience 3",
     width: 1030,
     height: 773,
     caption: "Warm Wooden Suite Interiors",
@@ -122,7 +122,7 @@ const GALLERY_IMAGES = [
   {
     id: 4,
     src: "/images/gallery/galler4.jpeg",
-    alt: "Oren Kasauli Experience 4",
+    alt: "OREN Kasauli Experience 4",
     width: 1030,
     height: 773,
     caption: "Himalayan Hillside Vistas",
@@ -130,7 +130,7 @@ const GALLERY_IMAGES = [
   {
     id: 5,
     src: "/images/gallery/galler6.jpeg",
-    alt: "Oren Kasauli Experience 5",
+    alt: "OREN Kasauli Experience 5",
     width: 1030,
     height: 761,
     caption: "Private Balcony Valley Panoramas",
@@ -138,7 +138,7 @@ const GALLERY_IMAGES = [
   {
     id: 6,
     src: "/images/gallery/galler7.jpeg",
-    alt: "Oren Kasauli Experience 6",
+    alt: "OREN Kasauli Experience 6",
     width: 1030,
     height: 773,
     caption: "Sunset Over Pine Forest Valleys",
@@ -146,7 +146,7 @@ const GALLERY_IMAGES = [
   {
     id: 7,
     src: "/images/gallery/galler8.jpg",
-    alt: "Oren Kasauli Experience 7",
+    alt: "OREN Kasauli Experience 7",
     width: 1030,
     height: 773,
     caption: "Elegantly Crafted Bedroom Spaces",
@@ -154,7 +154,7 @@ const GALLERY_IMAGES = [
   {
     id: 8,
     src: "/images/gallery/galler9.jpg",
-    alt: "Oren Kasauli Experience 8",
+    alt: "OREN Kasauli Experience 8",
     width: 1030,
     height: 773,
     caption: "Sophisticated Living & Seating",
@@ -162,7 +162,7 @@ const GALLERY_IMAGES = [
   {
     id: 9,
     src: "/images/gallery/galler10.jpg",
-    alt: "Oren Kasauli Experience 9",
+    alt: "OREN Kasauli Experience 9",
     width: 1030,
     height: 773,
     caption: "Private Outdoor Hot Tub Serenity",
@@ -170,7 +170,7 @@ const GALLERY_IMAGES = [
   {
     id: 10,
     src: "/images/gallery/galler11.jpg",
-    alt: "Oren Kasauli Experience 10",
+    alt: "OREN Kasauli Experience 10",
     width: 1030,
     height: 773,
     caption: "Panoramic Resort Terraces",
@@ -178,7 +178,7 @@ const GALLERY_IMAGES = [
   {
     id: 11,
     src: "/images/gallery/galler12.jpg",
-    alt: "Oren Kasauli Experience 11",
+    alt: "OREN Kasauli Experience 11",
     width: 1030,
     height: 773,
     caption: "Cozy All-Wooden Ambiance",
@@ -186,7 +186,7 @@ const GALLERY_IMAGES = [
   {
     id: 12,
     src: "/images/gallery/galler13.jpg",
-    alt: "Oren Kasauli Experience 12",
+    alt: "OREN Kasauli Experience 12",
     width: 1030,
     height: 773,
     caption: "Hygienic Modern Bathroom Design",
@@ -194,7 +194,7 @@ const GALLERY_IMAGES = [
   {
     id: 13,
     src: "/images/gallery/gallar14.jpg",
-    alt: "Oren Kasauli Experience 13",
+    alt: "OREN Kasauli Experience 13",
     width: 1030,
     height: 773,
     caption: "Intimate Dining & Mountain Breezes",
@@ -202,7 +202,7 @@ const GALLERY_IMAGES = [
   {
     id: 14,
     src: "/images/gallery/galler15.jpg",
-    alt: "Oren Kasauli Experience 14",
+    alt: "OREN Kasauli Experience 14",
     width: 1030,
     height: 773,
     caption: "Sunlit Mountain Balcony Haven",
@@ -210,7 +210,7 @@ const GALLERY_IMAGES = [
   {
     id: 15,
     src: "/images/gallery/galler16.jpg",
-    alt: "Oren Kasauli Experience 15",
+    alt: "OREN Kasauli Experience 15",
     width: 1030,
     height: 773,
     caption: "Exclusive Suite Luxury Details",
@@ -218,7 +218,7 @@ const GALLERY_IMAGES = [
   {
     id: 16,
     src: "/images/gallery/galler18.jpg",
-    alt: "Oren Kasauli Experience 16",
+    alt: "OREN Kasauli Experience 16",
     width: 1000,
     height: 750,
     caption: "Atmospheric Evening Hill Lights",
@@ -226,7 +226,7 @@ const GALLERY_IMAGES = [
   {
     id: 17,
     src: "/images/gallery/gallar19.jpg",
-    alt: "Oren Kasauli Experience 17",
+    alt: "OREN Kasauli Experience 17",
     width: 1030,
     height: 773,
     caption: "Himalayan Ridge Line Perspectives",
@@ -234,7 +234,7 @@ const GALLERY_IMAGES = [
   {
     id: 18,
     src: "/images/gallery/galler20.jpg",
-    alt: "Oren Kasauli Experience 18",
+    alt: "OREN Kasauli Experience 18",
     width: 750,
     height: 1000,
     caption: "Vertical Perspective of Kasauli Hills",
@@ -242,7 +242,7 @@ const GALLERY_IMAGES = [
   {
     id: 19,
     src: "/images/gallery/galler21.jpg",
-    alt: "Oren Kasauli Experience 19",
+    alt: "OREN Kasauli Experience 19",
     width: 783,
     height: 953,
     caption: "Architectural Wood & Glass Elements",
@@ -250,7 +250,7 @@ const GALLERY_IMAGES = [
   {
     id: 20,
     src: "/images/gallery/galler22.jpg",
-    alt: "Oren Kasauli Experience 20",
+    alt: "OREN Kasauli Experience 20",
     width: 1030,
     height: 773,
     caption: "Peaceful Morning Mist & Valley Views",
@@ -258,7 +258,7 @@ const GALLERY_IMAGES = [
   {
     id: 21,
     src: "/images/gallery/galler23.jpg",
-    alt: "Oren Kasauli Experience 21",
+    alt: "OREN Kasauli Experience 21",
     width: 1000,
     height: 462,
     caption: "Wide Himalayan Horizon Panorama",
@@ -467,7 +467,7 @@ export default function GalleryPage() {
         <div className="absolute inset-0 z-0 select-none overflow-hidden pointer-events-none" aria-hidden="true">
           <Image
             src="/images/gallery/topimage.jpg"
-            alt="Oren Kasauli Gallery Banner"
+            alt="OREN Kasauli Gallery Banner"
             fill
             priority
             sizes="100vw"

@@ -62,7 +62,7 @@ export default function ContactPage() {
         <div className="absolute inset-0 z-0 select-none overflow-hidden pointer-events-none" aria-hidden="true">
           <Image
             src="/images/contacttop.jpg"
-            alt="Oren Kasauli Contact Us Banner"
+            alt="OREN Kasauli Contact Us Banner"
             fill
             priority
             sizes="100vw"
@@ -167,22 +167,16 @@ export default function ContactPage() {
               </div>
               <div className="flex flex-col space-y-1 text-xs sm:text-[13px] text-[#103430]/85 pt-1">
                 <a
-                  href="tel:+919816155576"
+                  href="tel:+919816012171"
                   className="hover:text-[#0b2421] hover:underline transition-colors font-medium tracking-wide"
                 >
-                  +91 98161 55576
+                  +91 98160 12171
                 </a>
                 <a
-                  href="tel:+919816255576"
+                  href="tel:+919816355576"
                   className="hover:text-[#0b2421] hover:underline transition-colors font-medium tracking-wide"
                 >
-                  +91 98162 55576
-                </a>
-                <a
-                  href="tel:01792298076"
-                  className="hover:text-[#0b2421] hover:underline transition-colors font-medium tracking-wide"
-                >
-                  01792 298076
+                  +91 98163 55576
                 </a>
               </div>
             </motion.div>
@@ -216,16 +210,16 @@ export default function ContactPage() {
               </div>
               <div className="flex flex-col space-y-1 text-xs sm:text-[13px] text-[#103430]/85 pt-1">
                 <a
+                  href="mailto:sales@oren.co.in"
+                  className="hover:text-[#0b2421] hover:underline transition-colors font-medium tracking-wide truncate"
+                >
+                  sales@oren.co.in
+                </a>
+                <a
                   href="mailto:booking@oren.co.in"
                   className="hover:text-[#0b2421] hover:underline transition-colors font-medium tracking-wide truncate"
                 >
                   booking@oren.co.in
-                </a>
-                <a
-                  href="mailto:orenkasauli@gmail.com"
-                  className="hover:text-[#0b2421] hover:underline transition-colors font-medium tracking-wide truncate"
-                >
-                  orenkasauli@gmail.com
                 </a>
               </div>
             </motion.div>
@@ -260,6 +254,16 @@ export default function ContactPage() {
               <p className="text-xs sm:text-[13px] text-[#103430]/75 leading-relaxed pt-1 font-light">
                 Dharampur - Kasauli Road, V.P.O. Sanawar, Solan - 173202
               </p>
+              <a
+                href="https://maps.google.com/?q=OREN+KASAULI"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-[#103430]/8 hover:bg-[#103430] text-[#103430] hover:text-white text-[11px] font-semibold tracking-wide transition-colors"
+              >
+                <MapPin className="w-3 h-3" />
+                <span>Open Google Map</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
             </motion.div>
 
             {/* Card 4: 24/7 Concierge */}
@@ -339,7 +343,7 @@ export default function ContactPage() {
                     <input
                       type="hidden"
                       name="_subject"
-                      value="New Inquiry from Oren Kasauli Website"
+                      value="New Inquiry from OREN Kasauli Website"
                     />
 
                     {/* Row 1: Name and Email */}

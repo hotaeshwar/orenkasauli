@@ -381,7 +381,7 @@ export default function HeroSection() {
               rel="noopener noreferrer"
               className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full font-bold uppercase whitespace-nowrap text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border-2 border-[#103430] shadow-[0_4px_18px_rgba(16, 52, 48,0.35)] hover:shadow-[0_8px_24px_rgba(16, 52, 48,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 px-6 sm:px-8 md:px-10 py-3 sm:py-3.5 md:py-4 text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.16em] text-center overflow-hidden"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
-              aria-label="Book Your Stay at Oren Kasauli"
+              aria-label="Book Your Stay at OREN Kasauli"
             >
               <span
                 className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none"
@@ -396,7 +396,7 @@ export default function HeroSection() {
               href="#about"
               className="w-full sm:w-auto relative inline-flex items-center justify-center rounded-full font-bold uppercase whitespace-nowrap text-[#103430] hover:text-[#FFF6F6] bg-transparent hover:bg-[#103430] border-2 border-[#103430] transition-all duration-300 px-6 sm:px-8 md:px-10 py-3 sm:py-3.5 md:py-4 text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.16em] text-center hover:shadow-[0_4px_16px_rgba(16, 52, 48,0.25)] hover:-translate-y-0.5 active:translate-y-0"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
-              aria-label="Explore Oren Kasauli"
+              aria-label="Explore OREN Kasauli"
             >
               <span>EXPLORE OREN</span>
             </a>

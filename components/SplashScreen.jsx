@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion, animate } from "motion/react";
 
 /**
- * Oren Kasauli — Fast Luxury Splash Screen
+ * OREN Kasauli — Fast Luxury Splash Screen
  *
  * Fast & Responsive Sequence:
  * 1. Immediate ivory background paint (0ms blank/delay).
@@ -14,94 +14,81 @@ import { motion, useReducedMotion, animate } from "motion/react";
  * 4. Crisp, elegant dissolution into the website (~1.7s total duration).
  */
 
+// Track whether splash has already played in the current SPA session (resets on full browser reload)
+let hasShownSplashInSession = false;
+
 export default function SplashScreen() {
   const prefersReducedMotion = useReducedMotion();
-  const [isActive, setIsActive] = useState(true);
+  const [isActive, setIsActive] = useState(() => !hasShownSplashInSession);
   const [isWiping, setIsWiping] = useState(false);
   const counterRef = useRef(null);
   const progressBarRef = useRef(null);
 
   // Splash Lifecycle & Fast Responsive Animation
   useEffect(() => {
-    try {
-      const navEntries =
-        typeof performance !== "undefined" &&
-        performance.getEntriesByType?.("navigation");
-      const isReload =
-        (navEntries && navEntries[0]?.type === "reload") ||
-        (typeof performance !== "undefined" && performance.navigation?.type === 1);
+    if (!isActive) return;
 
-      if (isReload) {
-        sessionStorage.removeItem("orenSplashSeen");
-      } else {
-        const alreadySeen = sessionStorage.getItem("orenSplashSeen");
-        if (alreadySeen === "true") {
-          queueMicrotask(() => setIsActive(false));
-          return;
-        }
-      }
-      sessionStorage.setItem("orenSplashSeen", "true");
-    } catch {
-      // Storage blocked in private mode
+    // Never show splash screen when navigating to an anchor section like #about or #services
+    if (
+      typeof window !== "undefined" &&
+      (window.location.hash === "#about" || window.location.hash === "#services")
+    ) {
+      hasShownSplashInSession = true;
+      queueMicrotask(() => setIsActive(false));
+      return;
     }
 
-    const handleBeforeUnload = () => {
-      try {
-        sessionStorage.removeItem("orenSplashSeen");
-      } catch {}
-    };
-    window.addEventListener("beforeunload", handleBeforeUnload);
+    hasShownSplashInSession = true;
 
     if (prefersReducedMotion) {
       const timer = setTimeout(() => setIsActive(false), 150);
       return () => {
-        window.removeEventListener("beforeunload", handleBeforeUnload);
         clearTimeout(timer);
       };
     }
 
     let counterControls = null;
 
-    // Start loading counter immediately with zero hesitation (100ms)
+    // Progressive loading bar slowly & steadily moving from 0% to 100%
     const startLoadingTimer = setTimeout(() => {
       counterControls = animate(0, 100, {
-        duration: 1.15,
-        ease: [0.16, 1, 0.3, 1],
+        duration: 2.2,
+        ease: [0.35, 0.1, 0.35, 1],
         onUpdate: (latest) => {
           const val = Math.round(latest);
           if (counterRef.current) {
             counterRef.current.textContent = `${val}%`;
           }
           if (progressBarRef.current) {
-            progressBarRef.current.style.transform = `scaleX(${latest / 100})`;
+            progressBarRef.current.style.width = `${latest}%`;
           }
         },
       });
-    }, 100);
+    }, 150);
 
-    // Smooth curtain dissolve promptly after 100% completion (1.35s)
+    // Smooth curtain dissolve shortly after 100% completion (2.45s)
     const wipeTimer = setTimeout(() => {
       setIsWiping(true);
-    }, 1350);
+    }, 2450);
 
-    // End splash and reveal website completely (1.75s)
+    // End splash and reveal website completely (2.9s)
     const exitTimer = setTimeout(() => {
       setIsActive(false);
-    }, 1750);
+    }, 2900);
 
-    // Safety fallback timer (2.2s)
+    // Safety fallback timer (3.5s)
     const maxSafetyTimer = setTimeout(() => {
       setIsActive(false);
-    }, 2200);
+    }, 3500);
 
     return () => {
-      window.removeEventListener("beforeunload", handleBeforeUnload);
       clearTimeout(startLoadingTimer);
       if (counterControls) counterControls.stop();
       clearTimeout(wipeTimer);
       clearTimeout(exitTimer);
       clearTimeout(maxSafetyTimer);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [prefersReducedMotion]);
 
   if (!isActive) return null;
@@ -109,7 +96,7 @@ export default function SplashScreen() {
   return (
     <div
       id="oren-splash-screen"
-      aria-label="Oren Kasauli Welcome Intro"
+      aria-label="OREN Kasauli Welcome Intro"
       className="fixed inset-0 z-[9999] pointer-events-auto select-none overflow-hidden bg-[#FFF6F6]"
     >
       {/* Outer Dissolution Wrapper */}
@@ -192,8 +179,8 @@ export default function SplashScreen() {
             className="relative w-52 sm:w-64 md:w-72 lg:w-80 h-28 sm:h-34 md:h-38 flex items-center justify-center p-2 mb-2 sm:mb-3 overflow-hidden rounded-2xl"
           >
             <Image
-              src="/images/deep-teal-logo.png"
-              alt="Oren Kasauli Logo"
+              src="/images/orenkasauli-logo.png"
+              alt="OREN Kasauli Logo"
               width={360}
               height={240}
               priority
@@ -248,14 +235,15 @@ export default function SplashScreen() {
               </span>
             </div>
 
-            {/* Architectural Hairline Progress Track */}
+            {/* Progressive Loading Bar Track (0% -> 100%) */}
             <div
-              className="w-full h-[2px] bg-[#103430]/15 backdrop-blur-sm rounded-full overflow-hidden relative"
+              className="w-full h-[6px] sm:h-[7px] bg-[#103430]/15 border border-[#103430]/20 backdrop-blur-sm rounded-full overflow-hidden relative shadow-inner"
               aria-hidden="true"
             >
               <div
                 ref={progressBarRef}
-                className="h-full w-full bg-gradient-to-r from-[#103430] via-[#1a4e47] to-[#103430] origin-left transform scale-x-0 transition-none shadow-[0_0_8px_rgba(16,52,48,0.5)]"
+                style={{ width: "0%" }}
+                className="h-full bg-gradient-to-r from-[#103430] via-[#1f6359] to-[#103430] rounded-full shadow-[0_0_10px_rgba(16,52,48,0.45)]"
               />
             </div>
           </motion.div>

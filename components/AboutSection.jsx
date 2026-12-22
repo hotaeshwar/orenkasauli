@@ -212,7 +212,7 @@ export default function AboutSection() {
                 href="#rooms"
                 className="group relative inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full font-bold uppercase whitespace-nowrap text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border-2 border-[#103430] shadow-[0_6px_22px_rgba(16, 52, 48,0.35)] hover:shadow-[0_12px_36px_rgba(16, 52, 48,0.55)] hover:-translate-y-1 hover:scale-[1.03] active:translate-y-0 active:scale-95 transition-all duration-300 px-7 sm:px-10 py-3.5 sm:py-4 text-xs sm:text-sm tracking-[0.16em] sm:tracking-[0.18em] cursor-pointer select-none overflow-hidden"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
-                aria-label="Discover Oren Kasauli"
+                aria-label="Discover OREN Kasauli"
               >
                 {/* Specular Shimmer Sweep Effect across the button on hover */}
                 <span
@@ -252,7 +252,7 @@ export default function AboutSection() {
                   preload="auto"
                   poster="/images/about.jpg"
                   className="w-full h-full object-cover rounded-2xl"
-                  aria-label="Oren Kasauli Resort Experience Video"
+                  aria-label="OREN Kasauli Resort Experience Video"
                 />
               </div>
             </motion.div>

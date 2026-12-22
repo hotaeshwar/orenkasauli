@@ -20,7 +20,7 @@ const BOOKING_URL =
 
 const TYPEWRITER_TEXT = "MORE THAN JUST A STAY";
 
-// 6 Signature Hotel Services & Experiences for Oren Kasauli
+// 6 Signature Hotel Services & Experiences for OREN Kasauli
 const HOTEL_SERVICES = [
   {
     id: "comfortable-stay",

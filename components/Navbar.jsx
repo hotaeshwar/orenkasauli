@@ -3,16 +3,15 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "motion/react";
-import SlidingLantern from "./SlidingLantern";
+import { usePathname } from "next/navigation";
+import { motion, AnimatePresence, LayoutGroup } from "motion/react";
 
 // Navigation items
 const NAV_ITEMS = [
   { name: "Home", href: "/" },
-  { name: "About", href: "/#about" },
-  { name: "Services", href: "/#services" },
-  { name: "Room & Tariff", href: "/room-and-tariff" },
+  { name: "About", href: "/about" },
+  { name: "Our Rooms", href: "/room-and-tariff" },
+  { name: "Event", href: "/event" },
   { name: "Gallery", href: "/gallery" },
   { name: "Blog", href: "/blog" },
   { name: "Contact", href: "/contact" },
@@ -23,20 +22,10 @@ const BOOKING_URL =
 
 export default function Navbar() {
   const pathname = usePathname();
-  const router = useRouter();
-  const [hoveredHref, setHoveredHref] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("/");
-  const [slideDirection, setSlideDirection] = useState(0); // -1 (moving left), 0 (idle), 1 (moving right)
 
-  // Determine active item: subpage pathname or homepage active section
-  const activeHref =
-    pathname === "/"
-      ? activeSection.startsWith("#")
-        ? `/${activeSection}`
-        : activeSection
-      : pathname;
+  const activeHref = pathname;
 
   // Instant background appearance when user begins scrolling
   useEffect(() => {
@@ -47,53 +36,6 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  // Listen to browser URL hash changes for direct deep linking (e.g. /#about)
-  useEffect(() => {
-    if (typeof window === "undefined" || pathname !== "/") return;
-
-    const onHashChange = () => {
-      const hash = window.location.hash;
-      if (NAV_ITEMS.some((item) => item.href === hash)) {
-        setActiveSection(hash);
-      }
-    };
-
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
-  }, [pathname]);
-
-  // On homepage, track scroll position to gracefully update active section between #about and #services
-  useEffect(() => {
-    if (pathname !== "/") return;
-
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-
-      // When near page top, Home is active
-      if (scrollY < 260) {
-        setActiveSection("/");
-        return;
-      }
-
-      const servicesEl = document.getElementById("services");
-      const aboutEl = document.getElementById("about");
-
-      const servicesTop = servicesEl ? servicesEl.offsetTop - 220 : Infinity;
-      const aboutTop = aboutEl ? aboutEl.offsetTop - 220 : Infinity;
-
-      if (scrollY >= servicesTop) {
-        setActiveSection("#services");
-      } else if (scrollY >= aboutTop) {
-        setActiveSection("#about");
-      } else {
-        setActiveSection("/");
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [pathname]);
 
   // Prevent background scrolling when mobile menu is open & pause Lenis
   useEffect(() => {
@@ -116,36 +58,16 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  // Smooth scroll handler for anchor links, routing, and directional lantern swing
+  // Close mobile menu and smoothly scroll to top when clicking active Home link
   const handleNavClick = (e, href) => {
-    const currentIndex = NAV_ITEMS.findIndex((item) => item.href === activeHref);
-    const newIndex = NAV_ITEMS.findIndex((item) => item.href === href);
-    if (currentIndex !== -1 && newIndex !== -1 && currentIndex !== newIndex) {
-      setSlideDirection(newIndex > currentIndex ? 1 : -1);
-      setTimeout(() => setSlideDirection(0), 800);
-    }
-
     setMobileMenuOpen(false);
 
-    if (href.includes("#")) {
-      const hash = href.substring(href.indexOf("#"));
-      if (pathname === "/") {
-        e.preventDefault();
-        setActiveSection(hash);
-        const target = document.querySelector(hash);
-        if (target) {
-          target.scrollIntoView({ behavior: "smooth" });
-        }
+    if (href === "/" && pathname === "/") {
+      e.preventDefault();
+      if (typeof window !== "undefined" && window.lenis) {
+        window.lenis.scrollTo(0, { duration: 1.0 });
       } else {
-        router.push(href);
-      }
-    } else if (href === "/") {
-      if (pathname === "/") {
-        e.preventDefault();
-        setActiveSection("/");
         window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        router.push("/");
       }
     }
   };
@@ -153,11 +75,10 @@ export default function Navbar() {
   return (
     <header
       suppressHydrationWarning
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-md shadow-[0_4px_24px_rgba(16, 52, 48,0.08)] border-b border-[#103430]/10"
-          : "bg-transparent border-b border-transparent shadow-none"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${scrolled
+        ? "bg-white/95 backdrop-blur-md shadow-[0_4px_24px_rgba(16,52,48,0.08)] border-b border-[#103430]/10"
+        : "bg-transparent border-b border-transparent shadow-none"
+        }`}
     >
       {/* Main Always-Transparent Navbar */}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -168,121 +89,112 @@ export default function Navbar() {
               href="/"
               onClick={(e) => handleNavClick(e, "/")}
               className="relative flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#103430] rounded-full"
-              aria-label="Oren Kasauli Homepage"
+              aria-label="OREN Kasauli Homepage"
             >
               <div className="relative h-14 sm:h-16 md:h-20 lg:h-[72px] xl:h-[84px] w-auto flex items-center">
                 <Image
-                  src="/images/deep-teal-logo.png"
-                  alt="Oren Kasauli Logo"
+                  src="/images/orenkasauli-logo.png"
+                  alt="OREN Kasauli Logo"
                   width={278}
                   height={186}
                   priority
                   loading="eager"
                   style={{ width: "auto" }}
-                  className="h-full w-auto object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)] transition-transform duration-300 hover:scale-[1.02]"
+                  className={`h-full w-auto object-contain transition-all duration-300 hover:scale-[1.02] ${scrolled
+                    ? "filter drop-shadow-[0_2px_6px_rgba(16,52,48,0.18)]"
+                    : "filter brightness-110 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
+                    }`}
                 />
               </div>
             </Link>
           </div>
 
-          {/* Desktop Navigation Links — with Sliding Lantern Indicator */}
-          <nav
-            className="hidden lg:flex items-center gap-0.5 lg:gap-1 xl:gap-2 relative"
-            onMouseLeave={() => setHoveredHref(null)}
-          >
+          {/* Desktop Navigation Links — TabSlide Design */}
+          <LayoutGroup id="desktop-nav">
+            <nav className="hidden lg:flex items-center gap-0.5 lg:gap-1 xl:gap-1.5 relative">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeHref === item.href;
 
-
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeHref === item.href;
-              const isHovered = hoveredHref === item.href;
-              const shouldShowLantern = scrolled && isActive;
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  onMouseEnter={() => setHoveredHref(item.href)}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`relative px-2 lg:px-2.5 xl:px-3.5 py-1.5 xl:py-2 text-[11px] lg:text-xs xl:text-[13px] uppercase tracking-[0.06em] lg:tracking-[0.08em] xl:tracking-[0.14em] font-medium transition-colors duration-200 z-10 whitespace-nowrap ${
-                    scrolled
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`relative px-2 lg:px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] lg:text-[11px] xl:text-[13px] uppercase tracking-[0.06em] lg:tracking-[0.08em] xl:tracking-[0.12em] font-semibold transition-colors duration-200 z-10 whitespace-nowrap rounded-full ${scrolled
                       ? isActive
-                        ? "text-[#103430] font-bold"
-                        : "text-[#103430] hover:text-[#0b2421]"
+                        ? "text-[#103430]"
+                        : "text-[#103430]/80 hover:text-[#103430] hover:bg-[#103430]/8"
                       : isActive
-                      ? "text-white font-bold drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]"
-                      : "text-white hover:text-white/80 drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]"
-                  }`}
-                  style={{ fontFamily: "var(--font-manrope), sans-serif" }}
-                >
-                  {/* Sliding Lantern Navigation Indicator — Active on Room, Gallery, Blog, Contact & upon Scroll */}
-                  <AnimatePresence>
-                    {shouldShowLantern && (
-                      <motion.div
-                        key="active-lantern-indicator"
-                        initial={{ opacity: 0, y: -12, scale: 0.85 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -12, scale: 0.85 }}
-                        transition={{ duration: 0.3, ease: "easeOut" }}
-                        className="absolute -top-[34px] lg:-top-[36px] xl:-top-[38px] left-0 right-0 flex justify-center pointer-events-none z-30"
-                      >
-                        <motion.div
-                          layoutId="desktop-sliding-lantern"
+                        ? "text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]"
+                        : "text-white/90 hover:text-white hover:bg-white/12 drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]"
+                      }`}
+                    style={{ fontFamily: "var(--font-manrope), sans-serif" }}
+                  >
+                    {/* Active TabSlide Pill & Glowing Tubelight Bar */}
+                    {isActive && (
+                      <>
+                        <motion.span
+                          layoutId="desktop-tabslide-bg"
+                          className={`absolute inset-0 rounded-full -z-10 ${scrolled
+                            ? "bg-[#103430]/8 border border-[#103430]/12"
+                            : "bg-white/15 backdrop-blur-sm border border-white/25 shadow-[0_2px_12px_rgba(0,0,0,0.25)]"
+                            }`}
                           transition={{
                             type: "spring",
-                            stiffness: 380,
-                            damping: 30,
-                            mass: 0.8,
+                            stiffness: 420,
+                            damping: 34,
+                          }}
+                        />
+                        <motion.span
+                          layoutId="desktop-tabslide-bar"
+                          className={`absolute left-3 right-3 -bottom-0.5 h-[2px] rounded-full pointer-events-none ${
+                            scrolled ? "bg-white/85" : "bg-white/75"
+                          }`}
+                          style={{
+                            boxShadow: scrolled
+                              ? "0 0 4px rgba(255,255,255,0.6), 0 0 8px rgba(16,52,48,0.22)"
+                              : "0 0 5px rgba(255,255,255,0.45), 0 -2px 8px rgba(255,255,255,0.22)",
+                          }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 420,
+                            damping: 34,
                           }}
                         >
-                          <SlidingLantern
-                            slideDirection={slideDirection}
-                            isScrolled={scrolled}
+                          {/* Soft upward tubelight aura */}
+                          <span
+                            className={`absolute -top-1.5 left-1.5 right-1.5 h-1.5 rounded-full blur-[2px] pointer-events-none ${
+                              scrolled ? "bg-[#103430]/10" : "bg-white/15"
+                            }`}
                           />
-                        </motion.div>
-                      </motion.div>
+                        </motion.span>
+                      </>
                     )}
-                  </AnimatePresence>
+                    <span>{item.name}</span>
+                  </Link>
+                );
+              })}
 
-                  {/* Shared animated pill highlight on hover */}
-                  {isHovered && !isActive && (
-                    <motion.span
-                      layoutId="navbar-pill"
-                      className={`absolute inset-0 rounded-full -z-10 ${
-                        scrolled
-                          ? "bg-[#103430]/10 border border-[#103430]/20 shadow-sm"
-                          : "bg-white/15 backdrop-blur-sm border border-white/20 shadow-[0_2px_12px_rgba(0,0,0,0.35)]"
-                      }`}
-                      transition={{
-                        type: "spring",
-                        stiffness: 450,
-                        damping: 32,
-                      }}
-                    />
-                  )}
-                  <span>{item.name}</span>
-                </Link>
-              );
-            })}
-
-            {/* BOOK NOW CTA Button in Desktop Navbar with Forest Green & Hover Animation */}
-            <a
-              id="navbar-book-now-button"
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative inline-flex items-center justify-center rounded-full font-semibold uppercase whitespace-nowrap text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_4px_16px_rgba(16, 52, 48,0.35)] hover:shadow-[0_8px_24px_rgba(16, 52, 48,0.55)] hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 active:scale-95 transition-all duration-300 ml-1.5 lg:ml-2.5 xl:ml-5 px-3 lg:px-4 xl:px-5 py-1.5 xl:py-2 text-[10px] lg:text-[11px] xl:text-xs tracking-[0.1em] xl:tracking-[0.16em] overflow-hidden"
-              style={{ fontFamily: "var(--font-manrope), sans-serif" }}
-              aria-label="Book Now (opens reservation system)"
-            >
-              {/* Shimmer sweep effect */}
-              <span
-                className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none"
-                aria-hidden="true"
-              />
-              <span className="relative z-10">BOOK NOW</span>
-            </a>
-          </nav>
+              {/* BOOK NOW CTA Button in Desktop Navbar with Forest Green & Hover Animation */}
+              <a
+                id="navbar-book-now-button"
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative inline-flex items-center justify-center rounded-full font-semibold uppercase whitespace-nowrap text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_4px_16px_rgba(16,52,48,0.35)] hover:shadow-[0_8px_24px_rgba(16,52,48,0.55)] hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 active:scale-95 transition-all duration-300 ml-1.5 lg:ml-2.5 xl:ml-5 px-3 lg:px-4 xl:px-5 py-1.5 xl:py-2 text-[10px] lg:text-[11px] xl:text-xs tracking-[0.1em] xl:tracking-[0.16em] overflow-hidden"
+                style={{ fontFamily: "var(--font-manrope), sans-serif" }}
+                aria-label="Book Now (opens reservation system)"
+              >
+                {/* Shimmer sweep effect */}
+                <span
+                  className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none"
+                  aria-hidden="true"
+                />
+                <span className="relative z-10">BOOK NOW</span>
+              </a>
+            </nav>
+          </LayoutGroup>
 
           {/* Mobile / Tablet Controls (Phones, iPhone Air/Pro, iPad Mini/Air/Pro) */}
           <div className="flex items-center gap-2 sm:gap-3 lg:hidden">
@@ -291,7 +203,7 @@ export default function Navbar() {
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative inline-flex items-center justify-center rounded-full font-semibold uppercase whitespace-nowrap text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_3px_12px_rgba(16, 52, 48,0.35)] hover:shadow-[0_6px_20px_rgba(16, 52, 48,0.55)] active:scale-95 transition-all duration-300 px-2.5 sm:px-4 py-1.5 md:py-2 text-[10px] sm:text-[11px] md:text-xs tracking-[0.1em] sm:tracking-[0.14em] md:tracking-[0.16em] overflow-hidden"
+              className="group relative inline-flex items-center justify-center rounded-full font-semibold uppercase whitespace-nowrap text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_3px_12px_rgba(16,52,48,0.35)] hover:shadow-[0_6px_20px_rgba(16,52,48,0.55)] active:scale-95 transition-all duration-300 px-2.5 sm:px-4 py-1.5 md:py-2 text-[10px] sm:text-[11px] md:text-xs tracking-[0.1em] sm:tracking-[0.14em] md:tracking-[0.16em] overflow-hidden"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               aria-label="Book Now"
             >
@@ -302,56 +214,60 @@ export default function Navbar() {
               <span className="relative z-10">BOOK NOW</span>
             </a>
 
-            {/* Architectural Luxury Morphing Menu Button */}
+            {/* Bento 2x2 Architectural Grid-to-Cross Luxury Menu Button */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className={`relative z-50 w-10 h-10 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#103430] active:scale-90 cursor-pointer ${
-                mobileMenuOpen
-                  ? "bg-white text-[#103430] border-[#103430]/30 shadow-md"
-                  : scrolled
+              className={`relative z-50 w-10 h-10 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#103430] active:scale-90 cursor-pointer ${mobileMenuOpen
+                ? "bg-[#103430] text-white border-[#103430] shadow-md"
+                : scrolled
                   ? "bg-white/95 hover:bg-white text-[#103430] border-[#103430]/25 shadow-sm"
                   : "bg-black/40 hover:bg-black/60 text-white border-white/25 backdrop-blur-md shadow-md"
-              }`}
+                }`}
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
             >
               <motion.div
-                animate={{ rotate: mobileMenuOpen ? 90 : 0 }}
-                transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                className="relative w-5 h-5 flex flex-col justify-center items-center gap-[4.5px]"
+                animate={{ rotate: mobileMenuOpen ? 45 : 0 }}
+                transition={{ type: "spring", stiffness: 360, damping: 24 }}
+                className="relative w-5 h-5 flex items-center justify-center"
               >
-                {/* Top Bar — Translates down & rotates 45° to form the cross */}
+                {/* 4 architectural squares in 2x2 grid -> morph into a crisp cross (+ rotated 45deg = X) */}
                 <motion.span
                   animate={
                     mobileMenuOpen
-                      ? { rotate: 45, y: 6.5, width: "18px" }
-                      : { rotate: 0, y: 0, width: "20px" }
+                      ? { x: 0, y: 0, width: "16px", height: "2px", borderRadius: "9999px" }
+                      : { x: -4, y: -4, width: "5px", height: "5px", borderRadius: "1.5px" }
                   }
-                  transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                  className="h-[2px] rounded-full bg-current origin-center"
+                  transition={{ type: "spring", stiffness: 360, damping: 24 }}
+                  className="absolute bg-current"
                 />
-
-                {/* Middle Bar — Smooth horizontal slide & fade out */}
                 <motion.span
                   animate={
                     mobileMenuOpen
-                      ? { opacity: 0, x: -12, scaleX: 0 }
-                      : { opacity: 1, x: 0, scaleX: 1, width: "14px" }
+                      ? { x: 0, y: 0, width: "2px", height: "16px", borderRadius: "9999px" }
+                      : { x: 4, y: -4, width: "5px", height: "5px", borderRadius: "1.5px" }
                   }
-                  transition={{ duration: 0.2, ease: "easeOut" }}
-                  className="h-[2px] rounded-full bg-current origin-left"
+                  transition={{ type: "spring", stiffness: 360, damping: 24 }}
+                  className="absolute bg-current"
                 />
-
-                {/* Bottom Bar — Translates up & rotates -45° to intersect */}
                 <motion.span
                   animate={
                     mobileMenuOpen
-                      ? { rotate: -45, y: -6.5, width: "18px" }
-                      : { rotate: 0, y: 0, width: "20px" }
+                      ? { x: 0, y: 0, opacity: 0, scale: 0 }
+                      : { x: -4, y: 4, opacity: 1, scale: 1 }
                   }
-                  transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                  className="h-[2px] rounded-full bg-current origin-center"
+                  transition={{ duration: 0.18 }}
+                  className="absolute w-[5px] h-[5px] rounded-[1.5px] bg-current"
+                />
+                <motion.span
+                  animate={
+                    mobileMenuOpen
+                      ? { x: 0, y: 0, opacity: 0, scale: 0 }
+                      : { x: 4, y: 4, opacity: 1, scale: 1 }
+                  }
+                  transition={{ duration: 0.18 }}
+                  className="absolute w-[5px] h-[5px] rounded-[1.5px] bg-current"
                 />
               </motion.div>
             </button>
@@ -376,43 +292,65 @@ export default function Navbar() {
             }}
           >
             <div className="flex flex-col space-y-4 max-w-md w-full mx-auto my-auto">
-              {/* Navigation Links with Staggered Cascading Reveal */}
-              <nav className="flex flex-col space-y-1.5 sm:space-y-2">
-                {NAV_ITEMS.map((item, index) => {
-                  const isActive = activeHref === item.href;
-                  return (
-                    <motion.div
-                      key={item.href}
-                      initial={{ opacity: 0, x: -16 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        delay: 0.05 + index * 0.035,
-                        duration: 0.32,
-                        ease: [0.16, 1, 0.3, 1],
-                      }}
-                    >
-                      <Link
-                        href={item.href}
-                        onClick={(e) => handleNavClick(e, item.href)}
-                        aria-current={isActive ? "page" : undefined}
-                        className={`group relative flex items-center justify-between py-2.5 sm:py-3 px-4 sm:px-5 rounded-2xl text-xs sm:text-sm uppercase tracking-[0.16em] font-medium transition-all duration-200 ${
-                          isActive
-                            ? "bg-[#103430] text-white font-bold shadow-md shadow-[#103430]/20"
-                            : "text-[#103430] hover:bg-[#103430]/8 hover:text-[#0b2421]"
-                        }`}
-                        style={{ fontFamily: "var(--font-manrope), sans-serif" }}
+              {/* Navigation Links — Mobile TabSlide Design */}
+              <LayoutGroup id="mobile-nav">
+                <nav className="flex flex-col space-y-1.5 sm:space-y-2 relative">
+                  {NAV_ITEMS.map((item, index) => {
+                    const isActive = activeHref === item.href;
+                    return (
+                      <motion.div
+                        key={item.href}
+                        initial={{ opacity: 0, x: -16 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          delay: 0.04 + index * 0.03,
+                          duration: 0.3,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
                       >
-                        <span>{item.name}</span>
-                        {scrolled && isActive && (
-                          <div className="relative flex items-center pr-1 pointer-events-none">
-                            <SlidingLantern isMobile />
-                          </div>
-                        )}
-                      </Link>
-                    </motion.div>
-                  );
-                })}
-              </nav>
+                        <Link
+                          href={item.href}
+                          onClick={(e) => handleNavClick(e, item.href)}
+                          aria-current={isActive ? "page" : undefined}
+                          className={`group relative flex items-center justify-between py-2.5 sm:py-3 px-4 sm:px-5 rounded-2xl text-xs sm:text-sm uppercase tracking-[0.16em] font-semibold transition-colors duration-200 z-10 overflow-hidden ${isActive
+                            ? "text-white"
+                            : "text-[#103430] hover:bg-[#103430]/8 hover:text-[#0b2421]"
+                            }`}
+                          style={{ fontFamily: "var(--font-manrope), sans-serif" }}
+                        >
+                          {/* Sliding Active Tab Background Pill & Left Accent Bar */}
+                          {isActive && (
+                            <>
+                              <motion.span
+                                layoutId="mobile-tabslide-bg"
+                                className="absolute inset-0 rounded-2xl bg-[#103430] shadow-md shadow-[#103430]/20 -z-10"
+                                transition={{
+                                  type: "spring",
+                                  stiffness: 380,
+                                  damping: 32,
+                                }}
+                              />
+                              <motion.span
+                                layoutId="mobile-tabslide-bar"
+                                className="absolute left-2 top-2 bottom-2 w-1 rounded-full bg-white/75 pointer-events-none"
+                                style={{
+                                  boxShadow: "0 0 5px rgba(255,255,255,0.35)",
+                                }}
+                                transition={{
+                                  type: "spring",
+                                  stiffness: 380,
+                                  damping: 32,
+                                }}
+                              />
+                            </>
+                          )}
+                          <span className={isActive ? "pl-2" : ""}>{item.name}</span>
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
+                </nav>
+              </LayoutGroup>
 
               {/* Direct Booking CTA inside mobile menu */}
               <motion.div
@@ -425,7 +363,7 @@ export default function Navbar() {
                   href={BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold uppercase text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_4px_16px_rgba(16, 52, 48,0.35)] hover:shadow-[0_8px_24px_rgba(16, 52, 48,0.55)] active:scale-95 transition-all duration-300 text-xs tracking-[0.16em] overflow-hidden text-center cursor-pointer"
+                  className="group relative w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold uppercase text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_4px_16px_rgba(16,52,48,0.35)] hover:shadow-[0_8px_24px_rgba(16,52,48,0.55)] active:scale-95 transition-all duration-300 text-xs tracking-[0.16em] overflow-hidden text-center cursor-pointer"
                   style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                 >
                   <span

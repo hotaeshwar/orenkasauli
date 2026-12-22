@@ -20,7 +20,7 @@ const SOCIAL_LINKS = [
   {
     name: "Facebook",
     href: "https://www.facebook.com/orenkasauli",
-    label: "Follow Oren Kasauli on Facebook",
+    label: "Follow OREN Kasauli on Facebook",
     icon: (props) => (
       <svg
         viewBox="0 0 24 24"
@@ -35,7 +35,7 @@ const SOCIAL_LINKS = [
   {
     name: "Instagram",
     href: "https://www.instagram.com/orenkasauli?exln=dW9mdWV4OXN6OWU3",
-    label: "Follow Oren Kasauli on Instagram",
+    label: "Follow OREN Kasauli on Instagram",
     icon: (props) => (
       <svg
         viewBox="0 0 24 24"
@@ -50,7 +50,7 @@ const SOCIAL_LINKS = [
   {
     name: "YouTube",
     href: "https://www.youtube.com/@ORENKASAULI",
-    label: "Subscribe to Oren Kasauli on YouTube",
+    label: "Subscribe to OREN Kasauli on YouTube",
     icon: (props) => (
       <svg
         viewBox="0 0 24 24"
@@ -105,12 +105,12 @@ export default function Footer() {
               href="/"
               onClick={scrollToTop}
               className="group relative inline-flex items-center mb-5 sm:mb-6 focus:outline-none"
-              aria-label="Oren Kasauli Homepage"
+              aria-label="OREN Kasauli Homepage"
             >
               <div suppressHydrationWarning className="relative h-16 sm:h-20 md:h-24 w-auto flex items-center">
                 <Image
-                  src="/images/deep-teal-logo.png"
-                  alt="Oren Kasauli Luxury Hotel Logo"
+                  src="/images/orenkasauli-logo.png"
+                  alt="OREN Kasauli Luxury Hotel Logo"
                   width={278}
                   height={186}
                   loading="eager"
@@ -170,9 +170,8 @@ export default function Footer() {
             >
               {[
                 { name: "Home", href: "/" },
-                { name: "About Hotel", href: "/#about" },
-                { name: "Amenities & Dining", href: "/#services" },
-                { name: "Rooms & Tariff", href: "/room-and-tariff" },
+                { name: "About & Services", href: "/about" },
+                { name: "Our Rooms", href: "/room-and-tariff" },
                 { name: "Guest Gallery", href: "/gallery" },
                 { name: "Kasauli Travel Blog", href: "/blog" },
                 { name: "Contact & Location", href: "/contact" },
@@ -277,22 +276,16 @@ export default function Footer() {
                 <Phone className="w-4 h-4 text-[#103430] flex-shrink-0 mt-0.5" />
                 <div className="flex flex-col space-y-0.5">
                   <a
-                    href="tel:+919816155576"
+                    href="tel:+919816012171"
                     className="hover:text-[#0b2421] transition-colors"
                   >
-                    +91 98161 55576
+                    +91 98160 12171
                   </a>
                   <a
-                    href="tel:+919816255576"
+                    href="tel:+919816355576"
                     className="hover:text-[#0b2421] transition-colors"
                   >
-                    +91 98162 55576
-                  </a>
-                  <a
-                    href="tel:01792298076"
-                    className="hover:text-[#0b2421] transition-colors"
-                  >
-                    01792 298076
+                    +91 98163 55576
                   </a>
                 </div>
               </div>
@@ -302,26 +295,38 @@ export default function Footer() {
                 <Mail className="w-4 h-4 text-[#103430] flex-shrink-0 mt-0.5" />
                 <div className="flex flex-col space-y-0.5">
                   <a
+                    href="mailto:sales@oren.co.in"
+                    className="hover:text-[#0b2421] transition-colors"
+                  >
+                    sales@oren.co.in
+                  </a>
+                  <a
                     href="mailto:booking@oren.co.in"
                     className="hover:text-[#0b2421] transition-colors"
                   >
                     booking@oren.co.in
                   </a>
-                  <a
-                    href="mailto:orenkasauli@gmail.com"
-                    className="hover:text-[#0b2421] transition-colors"
-                  >
-                    orenkasauli@gmail.com
-                  </a>
                 </div>
               </div>
 
-              {/* Address */}
+              {/* Address with Google Map Location Tag */}
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#103430] flex-shrink-0 mt-0.5" />
-                <p className="leading-relaxed text-[#103430]/80 text-xs">
-                  Dharampur–Kasauli Road, V.P.O. Sanawar, Tehsil Kasauli, District Solan, Himachal Pradesh – 173202.
-                </p>
+                <div className="flex flex-col space-y-1.5">
+                  <p className="leading-relaxed text-[#103430]/80 text-xs">
+                    Dharampur–Kasauli Road, V.P.O. Sanawar, Tehsil Kasauli, District Solan, Himachal Pradesh – 173202.
+                  </p>
+                  <a
+                    href="https://maps.google.com/?q=OREN+KASAULI"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-white/80 hover:bg-[#103430] text-[#103430] hover:text-white border border-[#103430]/20 text-[11px] font-semibold tracking-wide transition-colors shadow-sm"
+                  >
+                    <MapPin className="w-3 h-3" />
+                    <span>View on Google Maps</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -347,7 +352,7 @@ export default function Footer() {
         {/* Bottom Bar: Copyright, Socials & Back to Top */}
         <div suppressHydrationWarning className="pt-8 border-t border-[#103430]/15 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#103430]/70">
           <p className="text-center md:text-left text-[#103430]/75">
-            © 2026 Oren Kasauli Hotel. All rights reserved.
+            © 2026 OREN Kasauli Hotel. All rights reserved.
           </p>
 
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 sm:gap-4">

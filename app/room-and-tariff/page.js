@@ -63,13 +63,13 @@ const GALLERY_IMAGES = [
   {
     id: "g2",
     src: "/images/gallery/gallery2.jpg",
-    alt: "Luxury Room Interiors at Oren Kasauli",
+    alt: "Luxury Room Interiors at OREN Kasauli",
     label: "Sophisticated Comfort",
   },
   {
     id: "g4",
     src: "/images/gallery/gallery4.jpg",
-    alt: "Panoramic Himalayan Valley View from Oren Kasauli",
+    alt: "Panoramic Himalayan Valley View from OREN Kasauli",
     label: "Valley Panoramas",
   },
   {
@@ -232,7 +232,7 @@ const ROOMS_TARIFF_DATA = [
     description:
       "These all-wooden rooms offer an elevated stay with pleasing mountain views. Positioned higher for a more immersive experience A cosy choice for guests who enjoy warmth, privacy, and a classic hillside ambience.",
     image: "/images/rooms/atticroom.png",
-    alt: "Attic Room with Hillside View at Oren Kasauli",
+    alt: "Attic Room with Hillside View at OREN Kasauli",
     amenities: [
       "Approx. 225 sq.ft.",
       "Queen Size Bed",
@@ -361,7 +361,7 @@ const ROOMS_TARIFF_DATA = [
     description:
       "A private celebration suite featuring a personal pool and an exclusive entertainment zone designed for social gatherings. Ideal for intimate celebrations, this room comfortably hosts up to 20 guests, with hot and cold pool options.",
     image: "/images/rooms/clubroom.png",
-    alt: "Oren Club Room Celebration Suite with Pool",
+    alt: "OREN Club Room Celebration Suite with Pool",
     amenities: [
       "Approx. 650 sq. ft.",
       "Private celebration pool (hot & cold water)",
@@ -482,7 +482,7 @@ export default function RoomAndTariffPage() {
         <div className="absolute inset-0 z-0 select-none overflow-hidden pointer-events-none" aria-hidden="true">
           <Image
             src="/images/room.jpg"
-            alt="Oren Kasauli Luxurious Rooms"
+            alt="OREN Kasauli Luxurious Rooms"
             fill
             priority
             sizes="100vw"

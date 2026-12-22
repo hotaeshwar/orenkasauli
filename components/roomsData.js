@@ -11,7 +11,7 @@ export const ROOMS_COLLECTION = [
     description:
       "All-wooden rooms offering an elevated hillside stay with pleasing mountain views. Positioned higher for privacy, warmth, and classic hillside ambience.",
     image: "/images/rooms/atticroom.png",
-    alt: "Attic Room with Hillside View at Oren Kasauli",
+    alt: "Attic Room with Hillside View at OREN Kasauli",
     badge: "Hillside View",
     amenities: [
       { name: "225 Sq. Ft.", type: "size" },
@@ -131,13 +131,13 @@ export const ROOMS_COLLECTION = [
   {
     id: "club-room",
     number: "07",
-    title: "Oren Club Room",
+    title: "OREN Club Room",
     count: "1 Celebration Suite",
     tagline: "Private Pool & Social Lounge",
     description:
       "A private celebration suite featuring a personal pool and an exclusive entertainment zone designed for social gatherings. Ideal for intimate celebrations, comfortably hosting up to 20 guests.",
     image: "/images/rooms/clubroom.png",
-    alt: "Oren Club Room Celebration Suite with Pool",
+    alt: "OREN Club Room Celebration Suite with Pool",
     badge: "Private Pool & Lounge",
     amenities: [
       { name: "650 Sq. Ft.", type: "size" },
