@@ -75,10 +75,13 @@ export default function Navbar() {
   return (
     <header
       suppressHydrationWarning
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${scrolled
-        ? "bg-white/95 backdrop-blur-md shadow-[0_4px_24px_rgba(16,52,48,0.08)] border-b border-[#103430]/10"
-        : "bg-transparent border-b border-transparent shadow-none"
-        }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
+        mobileMenuOpen
+          ? "bg-[#ffffff]/95 backdrop-blur-md border-b border-[#cd9932]/20 shadow-sm"
+          : scrolled
+          ? "bg-[#ffffff]/80 backdrop-blur-md shadow-[0_4px_24px_rgba(0,0,0,0.06)] border-b border-[#cd9932]/20"
+          : "bg-transparent border-b border-transparent shadow-none"
+      }`}
     >
       {/* Main Always-Transparent Navbar */}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -88,7 +91,7 @@ export default function Navbar() {
             <Link
               href="/"
               onClick={(e) => handleNavClick(e, "/")}
-              className="relative flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#103430] rounded-full"
+              className="relative flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffffff] rounded-full"
               aria-label="OREN Kasauli Homepage"
             >
               <div className="relative h-14 sm:h-16 md:h-20 lg:h-[72px] xl:h-[84px] w-auto flex items-center">
@@ -100,10 +103,11 @@ export default function Navbar() {
                   priority
                   loading="eager"
                   style={{ width: "auto" }}
-                  className={`h-full w-auto object-contain transition-all duration-300 hover:scale-[1.02] ${scrolled
-                    ? "filter drop-shadow-[0_2px_6px_rgba(16,52,48,0.18)]"
-                    : "filter brightness-110 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
-                    }`}
+                  className={`h-full w-auto object-contain transition-all duration-300 hover:scale-[1.02] ${
+                    scrolled
+                      ? "filter drop-shadow-[0_2px_6px_rgba(205,153,50,0.2)]"
+                      : "filter brightness-110 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
+                  }`}
                 />
               </div>
             </Link>
@@ -121,55 +125,30 @@ export default function Navbar() {
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
                     aria-current={isActive ? "page" : undefined}
-                    className={`relative px-2 lg:px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] lg:text-[11px] xl:text-[13px] uppercase tracking-[0.06em] lg:tracking-[0.08em] xl:tracking-[0.12em] font-semibold transition-colors duration-200 z-10 whitespace-nowrap rounded-full ${scrolled
-                      ? isActive
-                        ? "text-[#103430]"
-                        : "text-[#103430]/80 hover:text-[#103430] hover:bg-[#103430]/8"
-                      : isActive
+                    className={`relative px-2 lg:px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] lg:text-[11px] xl:text-[13px] uppercase tracking-[0.06em] lg:tracking-[0.08em] xl:tracking-[0.12em] font-semibold transition-colors duration-200 z-10 whitespace-nowrap ${
+                      scrolled
+                        ? isActive
+                          ? "text-[#b88524]"
+                          : "text-[#a97d24] hover:text-[#cd9932]"
+                        : isActive
                         ? "text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]"
-                        : "text-white/90 hover:text-white hover:bg-white/12 drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]"
-                      }`}
+                        : "text-white/90 hover:text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]"
+                    }`}
                     style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                   >
-                    {/* Active TabSlide Pill & Glowing Tubelight Bar */}
+                    {/* Clean Sliding Underline Bar (No Background Glow) */}
                     {isActive && (
-                      <>
-                        <motion.span
-                          layoutId="desktop-tabslide-bg"
-                          className={`absolute inset-0 rounded-full -z-10 ${scrolled
-                            ? "bg-[#103430]/8 border border-[#103430]/12"
-                            : "bg-white/15 backdrop-blur-sm border border-white/25 shadow-[0_2px_12px_rgba(0,0,0,0.25)]"
-                            }`}
-                          transition={{
-                            type: "spring",
-                            stiffness: 420,
-                            damping: 34,
-                          }}
-                        />
-                        <motion.span
-                          layoutId="desktop-tabslide-bar"
-                          className={`absolute left-3 right-3 -bottom-0.5 h-[2px] rounded-full pointer-events-none ${
-                            scrolled ? "bg-white/85" : "bg-white/75"
-                          }`}
-                          style={{
-                            boxShadow: scrolled
-                              ? "0 0 4px rgba(255,255,255,0.6), 0 0 8px rgba(16,52,48,0.22)"
-                              : "0 0 5px rgba(255,255,255,0.45), 0 -2px 8px rgba(255,255,255,0.22)",
-                          }}
-                          transition={{
-                            type: "spring",
-                            stiffness: 420,
-                            damping: 34,
-                          }}
-                        >
-                          {/* Soft upward tubelight aura */}
-                          <span
-                            className={`absolute -top-1.5 left-1.5 right-1.5 h-1.5 rounded-full blur-[2px] pointer-events-none ${
-                              scrolled ? "bg-[#103430]/10" : "bg-white/15"
-                            }`}
-                          />
-                        </motion.span>
-                      </>
+                      <motion.span
+                        layoutId="desktop-tabslide-bar"
+                        className={`absolute left-2.5 right-2.5 -bottom-0.5 h-[2px] rounded-full pointer-events-none ${
+                          scrolled ? "bg-[#cd9932]" : "bg-[#FFFBF0]"
+                        }`}
+                        transition={{
+                          type: "spring",
+                          stiffness: 420,
+                          damping: 34,
+                        }}
+                      />
                     )}
                     <span>{item.name}</span>
                   </Link>
@@ -182,7 +161,7 @@ export default function Navbar() {
                 href={BOOKING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative inline-flex items-center justify-center rounded-full font-semibold uppercase whitespace-nowrap text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_4px_16px_rgba(16,52,48,0.35)] hover:shadow-[0_8px_24px_rgba(16,52,48,0.55)] hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 active:scale-95 transition-all duration-300 ml-1.5 lg:ml-2.5 xl:ml-5 px-3 lg:px-4 xl:px-5 py-1.5 xl:py-2 text-[10px] lg:text-[11px] xl:text-xs tracking-[0.1em] xl:tracking-[0.16em] overflow-hidden"
+                className="group relative inline-flex items-center justify-center rounded-full font-semibold uppercase whitespace-nowrap text-white bg-[#cd9932] hover:bg-[#b88524] border border-[#cd9932] shadow-[0_4px_16px_rgba(205,153,50,0.3)] hover:shadow-[0_8px_24px_rgba(205,153,50,0.45)] hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 active:scale-95 transition-all duration-300 ml-1.5 lg:ml-2.5 xl:ml-5 px-3 lg:px-4 xl:px-5 py-1.5 xl:py-2 text-[10px] lg:text-[11px] xl:text-xs tracking-[0.1em] xl:tracking-[0.16em] overflow-hidden"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                 aria-label="Book Now (opens reservation system)"
               >
@@ -203,7 +182,7 @@ export default function Navbar() {
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative inline-flex items-center justify-center rounded-full font-semibold uppercase whitespace-nowrap text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_3px_12px_rgba(16,52,48,0.35)] hover:shadow-[0_6px_20px_rgba(16,52,48,0.55)] active:scale-95 transition-all duration-300 px-2.5 sm:px-4 py-1.5 md:py-2 text-[10px] sm:text-[11px] md:text-xs tracking-[0.1em] sm:tracking-[0.14em] md:tracking-[0.16em] overflow-hidden"
+              className="group relative inline-flex items-center justify-center rounded-full font-semibold uppercase whitespace-nowrap text-white bg-[#cd9932] hover:bg-[#b88524] border border-[#cd9932] shadow-[0_3px_12px_rgba(205,153,50,0.3)] hover:shadow-[0_6px_20px_rgba(205,153,50,0.45)] active:scale-95 transition-all duration-300 px-2.5 sm:px-4 py-1.5 md:py-2 text-[10px] sm:text-[11px] md:text-xs tracking-[0.1em] sm:tracking-[0.14em] md:tracking-[0.16em] overflow-hidden"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               aria-label="Book Now"
             >
@@ -218,12 +197,13 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className={`relative z-50 w-10 h-10 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#103430] active:scale-90 cursor-pointer ${mobileMenuOpen
-                ? "bg-[#103430] text-white border-[#103430] shadow-md"
-                : scrolled
-                  ? "bg-white/95 hover:bg-white text-[#103430] border-[#103430]/25 shadow-sm"
-                  : "bg-black/40 hover:bg-black/60 text-white border-white/25 backdrop-blur-md shadow-md"
-                }`}
+              className={`relative z-50 w-10 h-10 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cd9932] active:scale-90 cursor-pointer ${
+                mobileMenuOpen
+                  ? "bg-[#cd9932] text-white border-[#cd9932] shadow-md"
+                  : scrolled
+                  ? "bg-[#ffffff] hover:bg-[#cd9932]/10 text-[#b88524] border-[#cd9932]/30 shadow-sm"
+                  : "bg-black/35 hover:bg-black/55 text-white border-white/25 backdrop-blur-md shadow-md"
+              }`}
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
             >
@@ -285,7 +265,7 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -20, scale: 0.98 }}
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
             data-lenis-prevent="true"
-            className="lg:hidden fixed inset-x-0 top-20 md:top-24 h-[calc(100dvh-5rem)] md:h-[calc(100dvh-6rem)] bg-[#FFF6F6]/98 backdrop-blur-2xl border-t border-[#103430]/15 z-[100] overflow-y-auto px-5 sm:px-8 py-6 sm:py-8 flex flex-col justify-between shadow-2xl pointer-events-auto overscroll-contain touch-pan-y"
+            className="lg:hidden fixed inset-x-0 top-20 md:top-24 h-[calc(100dvh-5rem)] md:h-[calc(100dvh-6rem)] bg-[#ffffff]/98 backdrop-blur-2xl border-t border-[#cd9932]/20 z-[100] overflow-y-auto px-5 sm:px-8 py-6 sm:py-8 flex flex-col justify-between shadow-2xl pointer-events-auto overscroll-contain touch-pan-y"
             style={{
               WebkitOverflowScrolling: "touch",
               overscrollBehavior: "contain",
@@ -313,8 +293,8 @@ export default function Navbar() {
                           onClick={(e) => handleNavClick(e, item.href)}
                           aria-current={isActive ? "page" : undefined}
                           className={`group relative flex items-center justify-between py-2.5 sm:py-3 px-4 sm:px-5 rounded-2xl text-xs sm:text-sm uppercase tracking-[0.16em] font-semibold transition-colors duration-200 z-10 overflow-hidden ${isActive
-                            ? "text-white"
-                            : "text-[#103430] hover:bg-[#103430]/8 hover:text-[#0b2421]"
+                            ? "text-white font-bold"
+                            : "text-[#a97d24] hover:bg-[#cd9932]/10 hover:text-[#cd9932]"
                             }`}
                           style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                         >
@@ -323,7 +303,7 @@ export default function Navbar() {
                             <>
                               <motion.span
                                 layoutId="mobile-tabslide-bg"
-                                className="absolute inset-0 rounded-2xl bg-[#103430] shadow-md shadow-[#103430]/20 -z-10"
+                                className="absolute inset-0 rounded-2xl bg-[#cd9932] shadow-md shadow-[#cd9932]/25 -z-10"
                                 transition={{
                                   type: "spring",
                                   stiffness: 380,
@@ -332,10 +312,7 @@ export default function Navbar() {
                               />
                               <motion.span
                                 layoutId="mobile-tabslide-bar"
-                                className="absolute left-2 top-2 bottom-2 w-1 rounded-full bg-white/75 pointer-events-none"
-                                style={{
-                                  boxShadow: "0 0 5px rgba(255,255,255,0.35)",
-                                }}
+                                className="absolute left-2 top-2 bottom-2 w-1 rounded-full bg-[#FFFBF0] pointer-events-none"
                                 transition={{
                                   type: "spring",
                                   stiffness: 380,
@@ -363,7 +340,7 @@ export default function Navbar() {
                   href={BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold uppercase text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_4px_16px_rgba(16,52,48,0.35)] hover:shadow-[0_8px_24px_rgba(16,52,48,0.55)] active:scale-95 transition-all duration-300 text-xs tracking-[0.16em] overflow-hidden text-center cursor-pointer"
+                  className="group relative w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold uppercase text-white bg-[#cd9932] hover:bg-[#b88524] border border-[#cd9932] shadow-[0_4px_16px_rgba(205,153,50,0.3)] hover:shadow-[0_8px_24px_rgba(205,153,50,0.45)] active:scale-95 transition-all duration-300 text-xs tracking-[0.16em] overflow-hidden text-center cursor-pointer"
                   style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                 >
                   <span

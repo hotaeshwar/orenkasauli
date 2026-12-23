@@ -116,7 +116,7 @@ export default function ServicesSection() {
     <section
       id="services"
       suppressHydrationWarning
-      className="relative w-full bg-[#FFF6F6] text-[#103430] py-16 sm:py-20 md:py-24 lg:py-28 xl:py-32 px-4 sm:px-6 lg:px-8 xl:px-12 overflow-hidden z-10 border-t border-[#e2d8c7]"
+      className="relative w-full bg-[#cd9932] text-[#ffffff] py-16 sm:py-20 md:py-24 lg:py-28 xl:py-32 px-4 sm:px-6 lg:px-8 xl:px-12 overflow-hidden z-10 border-t border-[#ffffff]/25"
     >
       {/* Ambient Resort Background with White Light Overlay */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
@@ -129,13 +129,13 @@ export default function ServicesSection() {
             className="object-cover object-center scale-105"
           />
         </div>
-        <div className="absolute inset-0 bg-[#FFF6F6]/75 pointer-events-none" />
-        <div className="absolute inset-0 bg-stone-900/5 pointer-events-none" />
+        <div className="absolute inset-0 bg-[#cd9932]/65 pointer-events-none" />
+        <div className="absolute inset-0 bg-[rgba(30,25,18,0.28)] pointer-events-none" />
       </div>
 
       {/* Decorative Subtle Radial Glow */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[700px] h-[500px] bg-[radial-gradient(circle_at_50%_50%,rgba(16,52,48,0.06)_0%,transparent_70%)] pointer-events-none blur-2xl z-0"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[700px] h-[500px] bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.06)_0%,transparent_70%)] pointer-events-none blur-2xl z-0"
         aria-hidden="true"
       />
 
@@ -153,17 +153,17 @@ export default function ServicesSection() {
             className="flex items-center justify-center gap-3 sm:gap-4 mb-3 sm:mb-4"
           >
             <span
-              className="w-10 sm:w-14 h-[2px] bg-[#103430] rounded-full flex-shrink-0"
+              className="w-10 sm:w-14 h-[2px] bg-[#ffffff] rounded-full flex-shrink-0"
               aria-hidden="true"
             />
             <span
-              className="text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#103430]"
+              className="text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#ffffff]"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
             >
               WHAT MAKES YOUR STAY SPECIAL
             </span>
             <span
-              className="w-10 sm:w-14 h-[2px] bg-[#103430] rounded-full flex-shrink-0"
+              className="w-10 sm:w-14 h-[2px] bg-[#ffffff] rounded-full flex-shrink-0"
               aria-hidden="true"
             />
           </motion.div>
@@ -178,7 +178,7 @@ export default function ServicesSection() {
               delay: shouldReduceMotion ? 0 : 0.3,
               ease: "easeOut",
             }}
-            className="font-serif text-[#103430] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight max-w-4xl select-none mb-4"
+            className="font-serif text-[#ffffff] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight max-w-4xl select-none mb-4"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             {/* Screen reader full text */}
@@ -190,7 +190,7 @@ export default function ServicesSection() {
               {/* Zero-width cursor container guarantees 0px horizontal layout shift */}
               {!shouldReduceMotion && (
                 <span className="inline-block w-0 relative align-middle" aria-hidden="true">
-                  <span className="absolute left-0.5 sm:left-1 top-1/2 -translate-y-1/2 w-[2px] sm:w-[3px] h-[0.8em] bg-[#103430] rounded-full animate-pulse" />
+                  <span className="absolute left-0.5 sm:left-1 top-1/2 -translate-y-1/2 w-[2px] sm:w-[3px] h-[0.8em] bg-[#ffffff] rounded-full animate-pulse" />
                 </span>
               )}
               {/* Invisible ghost remainder locks width, height, and line wraps */}
@@ -212,7 +212,7 @@ export default function ServicesSection() {
               delay: shouldReduceMotion ? 0 : 0.45,
               ease: "easeOut",
             }}
-            className="font-sans text-xs sm:text-sm md:text-[15px] text-[#103430] max-w-2xl mx-auto leading-relaxed font-normal tracking-normal"
+            className="font-sans text-xs sm:text-sm md:text-[15px] text-[#ffffff] max-w-2xl mx-auto leading-relaxed font-normal tracking-normal"
             style={{ fontFamily: "var(--font-manrope), sans-serif", fontWeight: 400 }}
           >
             At OREN Kasauli, the experience goes beyond your room. Enjoy thoughtful amenities, relaxing spaces and experiences that make your time in the hills even more rewarding.
@@ -232,34 +232,34 @@ export default function ServicesSection() {
                     style={{
                       "--i": index,
                     }}
-                    className="carousel-panel p-5 sm:p-6 flex flex-col justify-center items-center text-center gap-3 sm:gap-4 bg-white border border-[#e5dccf] rounded-[18px] shadow-[0_12px_32px_rgba(38,40,36,0.08),_0_2px_8px_rgba(16,52,48,0.08)] hover:border-[#103430] transition-all duration-300 group"
+                    className="carousel-panel p-5 sm:p-6 flex flex-col justify-center items-center text-center gap-3 sm:gap-4 bg-[#b88524] border border-[#ffffff]/25 rounded-[18px] shadow-[0_12px_32px_rgba(38,40,36,0.08),_0_2px_8px_rgba(255,255,255,0.08)] hover:border-[#ffffff] transition-all duration-300 group"
                   >
-                    {/* Service Icon with Gentle Hover Zoom */}
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-full bg-[#FFF6F6] border border-[#e2d8c7] flex items-center justify-center p-3 sm:p-3.5 md:p-4 shadow-sm group-hover:scale-105 group-hover:border-[#103430]/40 transition-transform duration-300 flex-shrink-0">
+                    {/* Service Icon with Gold Circle Backdrop for Crisp Contrast */}
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-full bg-white border border-white/60 flex items-center justify-center p-3 sm:p-3.5 md:p-4 shadow-[0_4px_18px_rgba(255,255,255,0.3)] group-hover:scale-105 group-hover:bg-[#ffffff] transition-all duration-300 flex-shrink-0">
                       {item.iconSrc ? (
                         <Image
                           src={item.iconSrc}
                           alt={item.title}
                           width={60}
                           height={60}
-                          className="w-full h-full object-contain filter drop-shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+                          className="w-full h-full object-contain"
                         />
                       ) : (
-                        <item.IconComponent className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 text-[#103430]" />
+                        <item.IconComponent className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 text-[#b88524]" />
                       )}
                     </div>
 
                     {/* Service Title & Subtitle */}
                     <div className="w-full flex flex-col items-center">
                       <h3
-                        className="text-base sm:text-lg md:text-[22px] font-bold text-[#103430] tracking-wide leading-snug line-clamp-2 group-hover:text-[#0b2421] transition-colors duration-300"
+                        className="text-base sm:text-lg md:text-[22px] font-bold text-[#ffffff] tracking-wide leading-snug line-clamp-2 group-hover:text-white/85 transition-colors duration-300"
                         style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                       >
                         {item.title}
                       </h3>
                       {item.subtitle && (
                         <p
-                          className="text-xs sm:text-sm text-[#103430]/75 mt-1.5 line-clamp-1 font-medium tracking-wide"
+                          className="text-xs sm:text-sm text-[#ffffff]/80 mt-1.5 line-clamp-1 font-medium tracking-wide"
                           style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                         >
                           {item.subtitle}
@@ -279,7 +279,7 @@ export default function ServicesSection() {
         <div className="flex justify-center mt-6 sm:mt-10">
           <a
             href="#rooms"
-            className="group/btn relative inline-flex items-center justify-center gap-2 px-8 sm:px-10 py-3 sm:py-3.5 rounded-full font-semibold uppercase text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_4px_16px_rgba(16, 52, 48,0.35)] hover:shadow-[0_8px_24px_rgba(16, 52, 48,0.55)] hover:-translate-y-0.5 active:translate-y-0 text-xs sm:text-[13px] tracking-[0.14em] transition-all duration-300 cursor-pointer overflow-hidden"
+            className="group/btn relative inline-flex items-center justify-center gap-2 px-8 sm:px-10 py-3 sm:py-3.5 rounded-full font-semibold uppercase text-[#b88524] bg-[#ffffff] hover:bg-white/90 border border-[#ffffff] shadow-[0_4px_16px_rgba(255,255,255,0.35)] hover:shadow-[0_8px_24px_rgba(255,255,255,0.55)] hover:-translate-y-0.5 active:translate-y-0 text-xs sm:text-[13px] tracking-[0.14em] transition-all duration-300 cursor-pointer overflow-hidden"
             style={{ fontFamily: "var(--font-manrope), sans-serif" }}
             aria-label="Explore Our Amenities"
           >
@@ -289,7 +289,7 @@ export default function ServicesSection() {
               aria-hidden="true"
             />
             <span className="relative z-10 whitespace-nowrap">EXPLORE OUR AMENITIES</span>
-            <ArrowUpRight className="relative z-10 w-4 h-4 text-[#FFF6F6] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="relative z-10 w-4 h-4 text-[#b88524] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
       </div>

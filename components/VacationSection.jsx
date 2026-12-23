@@ -47,7 +47,7 @@ export default function VacationSection() {
   const currentHeadingText = TYPEWRITER_TEXT.slice(0, charIndex);
 
   return (
-    <section className="relative w-full bg-[#FFF6F6] text-[#103430] py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 xl:px-12 overflow-hidden border-t border-[#e2d8c7]">
+    <section className="relative w-full bg-[#cd9932] text-[#ffffff] py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 xl:px-12 overflow-hidden border-t border-[#ffffff]/25">
       {/* Ambient Resort Background with White Light Overlay */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <div data-gsap="parallax" data-parallax-speed="-8" className="absolute inset-0 w-full h-[120%] -top-[10%]">
@@ -59,13 +59,13 @@ export default function VacationSection() {
             className="object-cover object-center scale-105"
           />
         </div>
-        <div className="absolute inset-0 bg-[#FFF6F6]/75 pointer-events-none" />
-        <div className="absolute inset-0 bg-stone-900/5 pointer-events-none" />
+        <div className="absolute inset-0 bg-[#cd9932]/65 pointer-events-none" />
+        <div className="absolute inset-0 bg-[rgba(30,25,18,0.28)] pointer-events-none" />
       </div>
 
       {/* Subtle Warm Luxury Ambient Glow */}
       <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[600px] h-64 bg-gradient-to-b from-[#103430]/10 to-transparent blur-3xl pointer-events-none z-0"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[600px] h-64 bg-gradient-to-b from-[#ffffff]/10 to-transparent blur-3xl pointer-events-none z-0"
         aria-hidden="true"
       />
 
@@ -81,31 +81,31 @@ export default function VacationSection() {
           {/* Eyebrow: DISCOVER KASAULI */}
           <div className="flex items-center justify-center gap-3 sm:gap-4 mb-3 sm:mb-4">
             <span
-              className="w-10 sm:w-14 h-[2px] bg-[#103430] rounded-full flex-shrink-0"
+              className="w-10 sm:w-14 h-[2px] bg-[#ffffff] rounded-full flex-shrink-0"
               aria-hidden="true"
             />
             <span
-              className="text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#103430] select-none"
+              className="text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#ffffff] select-none"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
             >
               DISCOVER KASAULI
             </span>
             <span
-              className="w-10 sm:w-14 h-[2px] bg-[#103430] rounded-full flex-shrink-0"
+              className="w-10 sm:w-14 h-[2px] bg-[#ffffff] rounded-full flex-shrink-0"
               aria-hidden="true"
             />
           </div>
 
           {/* Main Heading: Let the Hills Set the Pace */}
           <h2
-            className="font-serif text-[#103430] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight text-center break-words mb-4 sm:mb-6 w-full select-none"
+            className="font-serif text-[#ffffff] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight text-center break-words mb-4 sm:mb-6 w-full select-none"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             <span className="sr-only">{TYPEWRITER_TEXT}</span>
             <span aria-hidden="true" className="inline relative">
               <span>{currentHeadingText}</span>
               <span
-                className="inline-block w-[2px] sm:w-[3px] h-[0.8em] bg-[#103430] ml-1 sm:ml-1.5 align-middle animate-pulse"
+                className="inline-block w-[2px] sm:w-[3px] h-[0.8em] bg-[#ffffff] ml-1 sm:ml-1.5 align-middle animate-pulse"
                 aria-hidden="true"
               />
               <span className="opacity-0 select-none pointer-events-none" aria-hidden="true">
@@ -115,7 +115,7 @@ export default function VacationSection() {
           </h2>
 
           {/* Destination Description Paragraphs */}
-          <div className="max-w-3xl mx-auto space-y-3 sm:space-y-4 text-xs sm:text-sm md:text-base text-[#103430] leading-relaxed font-normal tracking-normal mb-8 sm:mb-10">
+          <div className="max-w-3xl mx-auto space-y-3 sm:space-y-4 text-xs sm:text-sm md:text-base text-[#ffffff] leading-relaxed font-normal tracking-normal mb-8 sm:mb-10">
             <p style={{ fontFamily: "var(--font-manrope), sans-serif", fontWeight: 400 }}>
               A charming hill station in Himachal Pradesh, Kasauli is known for its scenic landscapes, colonial-era charm and peaceful surroundings.
             </p>
@@ -131,7 +131,7 @@ export default function VacationSection() {
           <div className="mb-12 sm:mb-16">
             <a
               href="/blog"
-              className="group relative inline-flex items-center justify-center gap-2 rounded-full font-medium uppercase whitespace-nowrap text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_4px_16px_rgba(16, 52, 48,0.35)] hover:shadow-[0_8px_24px_rgba(16, 52, 48,0.55)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 px-8 sm:px-10 py-3 sm:py-3.5 text-xs sm:text-sm tracking-[0.16em] cursor-pointer overflow-hidden"
+              className="group relative inline-flex items-center justify-center gap-2 rounded-full font-medium uppercase whitespace-nowrap text-[#b88524] bg-[#ffffff] hover:bg-white/90 border border-[#ffffff] shadow-[0_4px_16px_rgba(255,255,255,0.35)] hover:shadow-[0_8px_24px_rgba(255,255,255,0.55)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 px-8 sm:px-10 py-3 sm:py-3.5 text-xs sm:text-sm tracking-[0.16em] cursor-pointer overflow-hidden"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               aria-label="Explore Kasauli"
             >
@@ -140,7 +140,7 @@ export default function VacationSection() {
                 aria-hidden="true"
               />
               <span className="relative z-10 font-semibold">EXPLORE KASAULI</span>
-              <ArrowUpRight className="relative z-10 w-4 h-4 ml-0.5 text-[#FFF6F6] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="relative z-10 w-4 h-4 ml-0.5 text-[#b88524] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
         </motion.div>
@@ -157,28 +157,28 @@ export default function VacationSection() {
         >
           {/* Ambient Glow Aura behind the pill */}
           <div
-            className="absolute -inset-1 sm:-inset-2 bg-gradient-to-r from-[#103430]/20 via-[#103430]/15 to-[#103430]/20 rounded-3xl sm:rounded-[40px] md:rounded-full blur-xl -z-10 opacity-75 pointer-events-none"
+            className="absolute -inset-1 sm:-inset-2 bg-gradient-to-r from-[#ffffff]/20 via-[#ffffff]/15 to-[#ffffff]/20 rounded-3xl sm:rounded-[40px] md:rounded-full blur-xl -z-10 opacity-75 pointer-events-none"
             aria-hidden="true"
           />
 
-          {/* Elegant Forest Green Capsule Container */}
-          <div className="relative w-full bg-[#103430] text-[#FFF6F6] rounded-3xl sm:rounded-[36px] md:rounded-full px-5 sm:px-8 md:px-10 lg:px-14 xl:px-16 py-6 sm:py-7 md:py-8 lg:py-10 shadow-[0_20px_50px_rgba(16, 52, 48,0.3),_inset_0_1px_1px_rgba(255,255,255,0.15)] border border-white/20 overflow-hidden flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6 md:gap-6 lg:gap-8">
+          {/* Dark Obsidian Capsule Container with Gold Accent */}
+          <div className="relative w-full bg-[#b88524] text-[#ffffff] rounded-3xl sm:rounded-[36px] md:rounded-full px-5 sm:px-8 md:px-10 lg:px-14 xl:px-16 py-6 sm:py-7 md:py-8 lg:py-10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-[#ffffff]/30 overflow-hidden flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6 md:gap-6 lg:gap-8">
             {/* Top Specular Sheen (Subtle Glass Reflection) */}
             <div
-              className="absolute inset-0 bg-gradient-to-b from-white/[0.08] via-transparent to-black/20 pointer-events-none rounded-3xl sm:rounded-[36px] md:rounded-full"
+              className="absolute inset-0 bg-gradient-to-b from-white/[0.04] via-transparent to-black/30 pointer-events-none rounded-3xl sm:rounded-[36px] md:rounded-full"
               aria-hidden="true"
             />
 
             {/* Left Side: Your Kasauli Getaway Begins at OREN */}
             <div className="relative z-10 text-center md:text-left flex-1 min-w-0">
               <h3
-                className="font-serif text-xl sm:text-2xl md:text-2xl lg:text-[28px] xl:text-[32px] font-normal tracking-[0.02em] leading-snug sm:leading-tight text-[#FFF6F6] mb-1.5"
+                className="font-serif text-xl sm:text-2xl md:text-2xl lg:text-[28px] xl:text-[32px] font-normal tracking-[0.02em] leading-snug sm:leading-tight text-[#ffffff] mb-1.5"
                 style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               >
                 Your Kasauli Getaway Begins at OREN
               </h3>
               <p
-                className="font-sans text-xs sm:text-sm text-white/90 font-light leading-relaxed max-w-xl"
+                className="font-sans text-xs sm:text-sm text-[#ffffff]/90 font-light leading-relaxed max-w-xl"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               >
                 Beautiful views, comfortable stays and experiences worth looking forward to. Plan your next visit to the hills with OREN Kasauli.
@@ -191,7 +191,7 @@ export default function VacationSection() {
                 href={BOOKING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full font-semibold uppercase whitespace-nowrap text-[#103430] bg-[#FFF6F6] hover:bg-white border border-white shadow-[0_6px_22px_rgba(0,0,0,0.25)] hover:shadow-[0_12px_36px_rgba(255,255,255,0.4)] hover:-translate-y-1 hover:scale-[1.03] active:translate-y-0 active:scale-95 transition-all duration-300 px-7 sm:px-9 py-3 sm:py-3.5 text-xs sm:text-sm tracking-[0.16em] cursor-pointer select-none overflow-hidden text-center"
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full font-semibold uppercase whitespace-nowrap text-[#b88524] bg-[#ffffff] hover:bg-[#b88628] border border-[#ffffff] shadow-[0_6px_22px_rgba(255,255,255,0.3)] hover:shadow-[0_12px_36px_rgba(255,255,255,0.45)] hover:-translate-y-1 hover:scale-[1.03] active:translate-y-0 active:scale-95 transition-all duration-300 px-7 sm:px-9 py-3 sm:py-3.5 text-xs sm:text-sm tracking-[0.16em] cursor-pointer select-none overflow-hidden text-center"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                 aria-label="Book Your Stay at OREN Kasauli"
               >
@@ -204,7 +204,7 @@ export default function VacationSection() {
                 <span className="relative z-10 font-bold tracking-[0.16em]">
                   BOOK YOUR STAY
                 </span>
-                <ArrowUpRight className="relative z-10 w-4 h-4 ml-0.5 transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1 text-[#103430]" />
+                <ArrowUpRight className="relative z-10 w-4 h-4 ml-0.5 transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1 text-[#b88524]" />
               </a>
             </div>
           </div>

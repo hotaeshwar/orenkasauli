@@ -6,11 +6,11 @@ import ServicesSection from "@/components/ServicesSection";
 
 export default function ServicesPage() {
   return (
-    <div className="relative min-h-screen w-full bg-[#FFF6F6] text-[#103430] overflow-x-hidden selection:bg-[#103430] selection:text-white">
+    <div className="relative min-h-screen w-full bg-[#cd9932] text-[#ffffff] overflow-x-hidden selection:bg-[#ffffff] selection:text-white">
       <Navbar />
 
       {/* Top Hero Banner */}
-      <section className="relative min-h-[220px] sm:min-h-[250px] md:min-h-[280px] flex items-center justify-center pt-24 sm:pt-28 md:pt-32 pb-6 sm:pb-8 px-4 overflow-hidden border-b border-[#e5dccf] bg-black">
+      <section className="relative min-h-[220px] sm:min-h-[250px] md:min-h-[280px] flex items-center justify-center pt-24 sm:pt-28 md:pt-32 pb-6 sm:pb-8 px-4 overflow-hidden border-b border-[#ffffff]/25 bg-black">
         <div className="absolute inset-0 z-0 select-none overflow-hidden pointer-events-none" aria-hidden="true">
           <Image
             src="/images/gallery/topimage.jpg"

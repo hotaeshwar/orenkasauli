@@ -457,12 +457,12 @@ export default function GalleryPage() {
   }, [selectedImageIndex, selectedVideo]);
 
   return (
-    <div className="relative min-h-screen w-full bg-[#FFF6F6] text-[#103430] overflow-x-hidden selection:bg-[#103430] selection:text-white">
+    <div className="relative min-h-screen w-full bg-[#cd9932] text-[#ffffff] overflow-x-hidden selection:bg-[#ffffff] selection:text-white">
       {/* Navigation Bar */}
       <Navbar />
 
       {/* Sleek, Compact Top Hero Banner with topimage.jpg & Dark Overlay */}
-      <section className="relative min-h-[220px] sm:min-h-[250px] md:min-h-[280px] flex items-center justify-center pt-24 sm:pt-28 md:pt-32 pb-6 sm:pb-8 px-4 overflow-hidden border-b border-[#e2d8c7] bg-black">
+      <section className="relative min-h-[220px] sm:min-h-[250px] md:min-h-[280px] flex items-center justify-center pt-24 sm:pt-28 md:pt-32 pb-6 sm:pb-8 px-4 overflow-hidden border-b border-[#ffffff]/25 bg-black">
         {/* Background topimage.jpg with Rich Dark Overlay */}
         <div className="absolute inset-0 z-0 select-none overflow-hidden pointer-events-none" aria-hidden="true">
           <Image
@@ -486,7 +486,7 @@ export default function GalleryPage() {
           >
             <span>{currentHeadingText}</span>
             <span
-              className="inline-block w-[2.5px] sm:w-[3.5px] h-[0.8em] bg-white ml-2 animate-pulse align-middle"
+              className="inline-block w-[2.5px] sm:w-[3.5px] h-[0.8em] bg-[#b88524] ml-2 animate-pulse align-middle"
               aria-hidden="true"
             />
           </h1>
@@ -494,7 +494,7 @@ export default function GalleryPage() {
       </section>
 
       {/* Main Gallery Section — Warm Ivory Background with galler12.jpg & White Light Overlay */}
-      <main className="relative w-full bg-[#FFF6F6] pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 xl:px-12 overflow-hidden">
+      <main className="relative w-full bg-[#cd9932] pt-8 sm:pt-12 md:pt-14 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 xl:px-12 overflow-hidden">
         {/* Ambient Resort Background with White Light Overlay */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <Image
@@ -504,8 +504,8 @@ export default function GalleryPage() {
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-[#FFF6F6]/75 pointer-events-none" />
-          <div className="absolute inset-0 bg-stone-900/5 pointer-events-none" />
+          <div className="absolute inset-0 bg-[#cd9932]/65 pointer-events-none" />
+          <div className="absolute inset-0 bg-[rgba(30,25,18,0.28)] pointer-events-none" />
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
@@ -530,7 +530,7 @@ export default function GalleryPage() {
                   onClick={() => setSelectedImageIndex(index)}
                 >
                   {/* Uniform Aspect-Ratio Card Container with Soft Shadow and Rounded Corners */}
-                  <div className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl sm:rounded-3xl bg-[#ede6d8]/60 border border-[#e2d8c7] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_45px_rgba(16,52,48,0.18)] hover:border-[#103430]/60 transition-all duration-500">
+                  <div className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl sm:rounded-3xl bg-[#ede6d8]/60 border border-[#ffffff]/25 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_45px_rgba(255,255,255,0.18)] hover:border-[#ffffff]/60 transition-all duration-500">
                     {/* Photograph with fill and smooth scale on hover */}
                     <Image
                       src={item.src}
@@ -555,7 +555,7 @@ export default function GalleryPage() {
       </main>
 
       {/* Stories Captured by Our Guests Section */}
-      <section className="relative w-full bg-[#FFF6F6] py-14 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 xl:px-12 border-t border-[#e2d8c7] overflow-hidden">
+      <section className="relative w-full bg-[#cd9932] py-14 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 xl:px-12 border-t border-[#ffffff]/25 overflow-hidden">
         {/* Ambient Resort Background with White Light Overlay */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <Image
@@ -565,32 +565,32 @@ export default function GalleryPage() {
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-[#FFF6F6]/75 pointer-events-none" />
-          <div className="absolute inset-0 bg-stone-900/5 pointer-events-none" />
+          <div className="absolute inset-0 bg-[#cd9932]/65 pointer-events-none" />
+          <div className="absolute inset-0 bg-[rgba(30,25,18,0.28)] pointer-events-none" />
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
           {/* Section Header with Typewriter Write & Erase Effect */}
           <div className="flex flex-col items-center text-center mb-8 sm:mb-12">
             <div className="inline-flex items-center justify-center gap-2.5 sm:gap-3.5 mb-2.5 sm:mb-3">
-              <span className="w-8 sm:w-12 h-[1.5px] bg-[#103430]" />
+              <span className="w-8 sm:w-12 h-[1.5px] bg-[#ffffff]" />
               <span
-                className="text-[11px] sm:text-xs md:text-sm font-semibold tracking-[0.24em] text-[#103430] uppercase"
+                className="text-[11px] sm:text-xs md:text-sm font-semibold tracking-[0.24em] text-[#ffffff] uppercase"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               >
                 AUTHENTIC MOMENTS &amp; EXPERIENCES
               </span>
-              <span className="w-8 sm:w-12 h-[1.5px] bg-[#103430]" />
+              <span className="w-8 sm:w-12 h-[1.5px] bg-[#ffffff]" />
             </div>
 
             {/* Heading with Typewriter Erase & Write Effect */}
             <h2
-              className="font-serif text-[#103430] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-[0.04em] leading-tight min-h-[1.25em] flex items-center justify-center break-words text-center"
+              className="font-serif text-[#ffffff] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-[0.04em] leading-tight min-h-[1.25em] flex items-center justify-center break-words text-center"
               style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
             >
               <span>{currentVideoHeading}</span>
               <span
-                className="inline-block w-[2.5px] sm:w-[3.5px] h-[0.8em] bg-[#103430] ml-2 animate-pulse align-middle"
+                className="inline-block w-[2.5px] sm:w-[3.5px] h-[0.8em] bg-[#ffffff] ml-2 animate-pulse align-middle"
                 aria-hidden="true"
               />
             </h2>
@@ -616,7 +616,7 @@ export default function GalleryPage() {
                   onClick={() => setSelectedVideo(video)}
                 >
                   {/* Clean Uniform Video Card (Without Any Text or Tags) */}
-                  <div className="relative w-full aspect-[16/10] rounded-2xl sm:rounded-3xl bg-neutral-950 border border-neutral-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_18px_45px_rgba(16,52,48,0.22)] hover:border-[#103430]/60 transition-all duration-500 overflow-hidden flex items-center justify-center">
+                  <div className="relative w-full aspect-[16/10] rounded-2xl sm:rounded-3xl bg-neutral-950 border border-neutral-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_18px_45px_rgba(255,255,255,0.22)] hover:border-[#ffffff]/60 transition-all duration-500 overflow-hidden flex items-center justify-center">
                     {/* Video Preview */}
                     <video
                       src={`${video.src}#t=0.001`}
@@ -631,7 +631,7 @@ export default function GalleryPage() {
 
                     {/* Center Animated Play Button */}
                     <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
-                      <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-[#103430] border-2 border-white/90 shadow-[0_4px_24px_rgba(16,52,48,0.55)] flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-[#0b2421] transition-all duration-300">
+                      <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-[#ffffff] border-2 border-white/90 shadow-[0_4px_24px_rgba(255,255,255,0.55)] flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-white/90 transition-all duration-300">
                         <Play className="w-5 h-5 sm:w-6 sm:h-6 fill-white text-white ml-0.5 sm:ml-1" />
                       </div>
                     </div>
@@ -644,7 +644,7 @@ export default function GalleryPage() {
       </section>
 
       {/* BEST SERVICES FROM OREN KASAULI HOTEL - Activities & Vacation Booking Section */}
-      <section className="relative w-full py-16 sm:py-20 md:py-28 px-4 sm:px-6 lg:px-8 xl:px-12 overflow-hidden bg-[#FFF6F6] text-[#103430] border-t border-[#e2d8c7]">
+      <section className="relative w-full py-16 sm:py-20 md:py-28 px-4 sm:px-6 lg:px-8 xl:px-12 overflow-hidden bg-[#cd9932] text-[#ffffff] border-t border-[#ffffff]/25">
         {/* Ambient Resort Background with Darkened Soft Overlay */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <Image
@@ -654,30 +654,30 @@ export default function GalleryPage() {
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-[#FFF6F6]/75 pointer-events-none" />
-          <div className="absolute inset-0 bg-stone-900/5 pointer-events-none" />
+          <div className="absolute inset-0 bg-[#cd9932]/65 pointer-events-none" />
+          <div className="absolute inset-0 bg-[rgba(30,25,18,0.28)] pointer-events-none" />
         </div>
 
         <div className="max-w-6xl mx-auto relative z-10 text-center flex flex-col items-center">
           {/* Eyebrow: BEST SERVICES FROM OREN KASAULI HOTEL */}
           <div className="inline-flex items-center justify-center gap-2.5 sm:gap-3.5 mb-3">
-            <span className="w-8 sm:w-12 h-[1.5px] bg-[#103430]" />
-            <span className="text-[11px] sm:text-xs md:text-sm font-semibold tracking-[0.24em] text-[#103430] uppercase font-sans">
+            <span className="w-8 sm:w-12 h-[1.5px] bg-[#ffffff]" />
+            <span className="text-[11px] sm:text-xs md:text-sm font-semibold tracking-[0.24em] text-[#ffffff] uppercase font-sans">
               BEST SERVICES FROM OREN KASAULI HOTEL
             </span>
-            <span className="w-8 sm:w-12 h-[1.5px] bg-[#103430]" />
+            <span className="w-8 sm:w-12 h-[1.5px] bg-[#ffffff]" />
           </div>
 
           {/* Section Title: Activities with Typewriter Write & Erase */}
           <h2
-            className="font-serif text-[#103430] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight mb-8 sm:mb-12 select-none"
+            className="font-serif text-[#ffffff] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight mb-8 sm:mb-12 select-none"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             <span className="sr-only">{ACTIVITIES_HEADING}</span>
             <span aria-hidden="true" className="inline relative">
               <span>{currentActivitiesHeading}</span>
               <span className="inline-block w-0 relative align-middle">
-                <span className="absolute left-0.5 sm:left-1 top-1/2 -translate-y-1/2 w-[2px] sm:w-[3px] h-[0.8em] bg-[#103430] rounded-full animate-pulse" />
+                <span className="absolute left-0.5 sm:left-1 top-1/2 -translate-y-1/2 w-[2px] sm:w-[3px] h-[0.8em] bg-[#ffffff] rounded-full animate-pulse" />
               </span>
               {ghostActivitiesRemainder && (
                 <span className="opacity-0 select-none pointer-events-none">
@@ -694,13 +694,13 @@ export default function GalleryPage() {
               return (
                 <div
                   key={idx}
-                  className="group relative p-4 sm:p-5 rounded-2xl bg-white/85 hover:bg-white border border-[#e5dccf] hover:border-[#103430]/30 shadow-sm hover:shadow-md transition-all duration-300 flex items-center gap-4"
+                  className="group relative p-4 sm:p-5 rounded-2xl bg-white/85 hover:bg-[#cd9932] border border-[#ffffff]/25 hover:border-[#ffffff]/30 shadow-sm hover:shadow-md transition-all duration-300 flex items-center gap-4"
                 >
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#103430]/10 border border-[#103430]/20 flex items-center justify-center flex-shrink-0 text-[#103430] group-hover:scale-105 group-hover:bg-[#103430] group-hover:text-white transition-all duration-300 shadow-sm">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#ffffff]/10 border border-[#ffffff]/20 flex items-center justify-center flex-shrink-0 text-[#ffffff] group-hover:scale-105 group-hover:bg-[#ffffff] group-hover:text-white transition-all duration-300 shadow-sm">
                     <IconComponent className="w-5 h-5 sm:w-6 sm:h-6 text-current" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-[#103430] text-sm sm:text-base font-medium leading-snug tracking-wide">
+                    <h3 className="text-[#ffffff] text-sm sm:text-base font-medium leading-snug tracking-wide">
                       {activity.title}
                     </h3>
                   </div>
@@ -710,15 +710,15 @@ export default function GalleryPage() {
           </div>
 
           {/* Elegant Spruce Divider */}
-          <div className="w-full max-w-md mx-auto h-[1px] bg-gradient-to-r from-transparent via-[#103430]/25 to-transparent mb-10 sm:mb-14" />
+          <div className="w-full max-w-md mx-auto h-[1px] bg-gradient-to-r from-transparent via-[#ffffff]/25 to-transparent mb-10 sm:mb-14" />
 
           {/* CONTACT US TODAY & Book Your Next Vacation! */}
           <div className="flex flex-col items-center">
-            <span className="text-[11px] sm:text-xs md:text-sm font-semibold uppercase tracking-[0.25em] text-[#103430] mb-2 sm:mb-2.5">
+            <span className="text-[11px] sm:text-xs md:text-sm font-semibold uppercase tracking-[0.25em] text-[#ffffff] mb-2 sm:mb-2.5">
               CONTACT US TODAY
             </span>
             <h3
-              className="font-serif text-[#103430] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight mb-7 sm:mb-9 select-none text-center"
+              className="font-serif text-[#ffffff] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight mb-7 sm:mb-9 select-none text-center"
               style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
             >
               {/* Screen reader full text */}
@@ -729,7 +729,7 @@ export default function GalleryPage() {
                 <span>{currentVacationHeading}</span>
                 {/* Zero-width cursor container guarantees 0px horizontal layout shift */}
                 <span className="inline-block w-0 relative align-middle" aria-hidden="true">
-                  <span className="absolute left-0.5 sm:left-1 top-1/2 -translate-y-1/2 w-[2px] sm:w-[3px] h-[0.8em] bg-[#103430] rounded-full animate-pulse" />
+                  <span className="absolute left-0.5 sm:left-1 top-1/2 -translate-y-1/2 w-[2px] sm:w-[3px] h-[0.8em] bg-[#ffffff] rounded-full animate-pulse" />
                 </span>
                 {/* Invisible ghost remainder locks width, height, and line wraps */}
                 {ghostVacationRemainder && (
@@ -745,7 +745,7 @@ export default function GalleryPage() {
                 href={BOOKING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full font-semibold uppercase whitespace-nowrap text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_4px_18px_rgba(16, 52, 48,0.38)] hover:shadow-[0_8px_28px_rgba(16, 52, 48,0.6)] hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 active:scale-95 transition-all duration-300 px-9 sm:px-12 py-3.5 sm:py-4 text-xs sm:text-sm tracking-[0.18em] text-center overflow-hidden"
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full font-semibold uppercase whitespace-nowrap text-[#b88524] bg-[#ffffff] hover:bg-white/90 border border-[#ffffff] shadow-[0_4px_18px_rgba(255,255,255,0.38)] hover:shadow-[0_8px_28px_rgba(255,255,255,0.6)] hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 active:scale-95 transition-all duration-300 px-9 sm:px-12 py-3.5 sm:py-4 text-xs sm:text-sm tracking-[0.18em] text-center overflow-hidden"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               >
                 {/* Shimmer sweep effect */}
@@ -754,11 +754,11 @@ export default function GalleryPage() {
                   aria-hidden="true"
                 />
                 <span className="relative z-10">BOOK NOW</span>
-                <ArrowUpRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[#FFF6F6]" />
+                <ArrowUpRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[#b88524]" />
               </a>
               <Link
                 href="/"
-                className="w-full sm:w-auto relative inline-flex items-center justify-center rounded-full font-medium uppercase whitespace-nowrap text-[#103430] hover:text-[#0b2421] bg-white/70 hover:bg-white border border-[#103430]/25 shadow-sm transition-all duration-300 px-8 sm:px-10 py-3.5 sm:py-4 text-xs sm:text-sm tracking-[0.16em] text-center"
+                className="w-full sm:w-auto relative inline-flex items-center justify-center rounded-full font-medium uppercase whitespace-nowrap text-[#ffffff] hover:text-white/85 bg-[#b88524]/90 hover:bg-[#cd9932] border border-[#ffffff]/25 shadow-sm transition-all duration-300 px-8 sm:px-10 py-3.5 sm:py-4 text-xs sm:text-sm tracking-[0.16em] text-center"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               >
                 <span>BACK TO HOME</span>
@@ -792,7 +792,7 @@ export default function GalleryPage() {
               <div className="flex items-center gap-3">
                 <button
                   onClick={handleClose}
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#103430]"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffffff]"
                   aria-label="Close fullscreen gallery"
                 >
                   <X className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -880,7 +880,7 @@ export default function GalleryPage() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center gap-2.5 text-white">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#103430] animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#ffffff] animate-pulse" />
                 <span className="text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold text-[#b4d6d1]">
                   Guest Video
                 </span>
@@ -892,7 +892,7 @@ export default function GalleryPage() {
 
               <button
                 onClick={() => setSelectedVideo(null)}
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#103430]"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffffff]"
                 aria-label="Close video player"
               >
                 <X className="w-5 h-5 sm:w-6 sm:h-6" />

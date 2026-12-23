@@ -52,7 +52,7 @@ export default function RootLayout({ children }) {
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen w-full overflow-x-hidden font-sans bg-[#FFF6F6] text-[#103430] selection:bg-[#103430] selection:text-[#FFF6F6] flex flex-col justify-between"
+        className="min-h-screen w-full overflow-x-hidden font-sans bg-[#cd9932] text-[#ffffff] selection:bg-[#ffffff] selection:text-[#b88524] flex flex-col justify-between"
       >
         <SmoothScroll>
           <div suppressHydrationWarning className="flex-1 w-full">

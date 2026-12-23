@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "motion/react";
 import Navbar from "./Navbar";
@@ -11,11 +11,30 @@ const BOOKING_URL =
 
 const TYPEWRITER_TEXT = "A STAY ABOVE THE ORDINARY IN THE HEART OF KASAULI";
 
+const HERO_SLIDES = [
+  { src: "/images/hero/hero1.png", alt: "OREN Kasauli Luxury Retreat View 1" },
+  { src: "/images/hero/hero2.png", alt: "OREN Kasauli Luxury Retreat View 2" },
+  { src: "/images/hero/hero3.png", alt: "OREN Kasauli Luxury Retreat View 3" },
+  { src: "/images/hero/hero4.png", alt: "OREN Kasauli Luxury Retreat View 4" },
+  { src: "/images/hero/hero5.png", alt: "OREN Kasauli Luxury Retreat View 5" },
+];
+
 export default function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
-  const videoRef = useRef(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
   const [isSmallScreen, setIsSmallScreen] = useState(false);
   const [containerHeight, setContainerHeight] = useState("100vh");
+
+  // Automatic 1 -> 2 -> 3 -> 4 slider (no dots, no arrows)
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+
+    const slideTimer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4500);
+
+    return () => clearInterval(slideTimer);
+  }, [shouldReduceMotion]);
 
   // Looping Typewriter Effect (types, pauses, erases, repeats)
   const [charIndex, setCharIndex] = useState(0);
@@ -98,158 +117,30 @@ export default function HeroSection() {
       }
     };
 
-    // iPad-specific and aspect ratio video positioning adjustments
-    const adjustVideoFit = () => {
-      const video = videoRef.current;
-      if (!video || typeof window === "undefined") return;
+    calculateLayout();
 
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-
-      const isIPad =
-        (width === 768 && height === 1024) ||
-        (width === 820 && height === 1180) ||
-        (width === 834 && height === 1194) ||
-        (width === 1024 && height === 1366) ||
-        (height === 768 && width === 1024) ||
-        (height === 820 && width === 1180) ||
-        (height === 834 && width === 1194) ||
-        (height === 1024 && width === 1366) ||
-        navigator.userAgent.includes("iPad") ||
-        (navigator.userAgent.includes("Macintosh") && "ontouchend" in document);
-
-      const screenRatio = width / height;
-      const videoRatio = 16 / 9;
-
-      video.style.objectFit = "cover";
-      video.style.width = "100%";
-      video.style.height = "100%";
-      video.style.position = "absolute";
-      video.style.top = "0";
-      video.style.left = "0";
-      video.style.transform = "translateZ(0)";
-
-      if (isIPad) {
-        video.style.objectPosition = "center center";
-        video.style.minWidth = "100%";
-        video.style.minHeight = "100%";
-      } else if (screenRatio > videoRatio) {
-        video.style.objectPosition = "center center";
-      } else {
-        video.style.objectPosition = "center 40%";
-      }
+    let resizeTimeout;
+    const throttledResize = () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        calculateLayout();
+      }, 250);
     };
 
-    calculateLayout();
-    adjustVideoFit();
+    const handleOrientationChange = () => {
+      setTimeout(() => {
+        calculateLayout();
+      }, 350);
+    };
 
-    // Optimized video handling with performance improvements
-    const video = videoRef.current;
-    if (video) {
-      // Essential settings for smooth autoplay playback
-      video.muted = true;
-      video.defaultMuted = true;
-      video.volume = 0;
-      video.setAttribute("playsinline", "true");
-      video.setAttribute("webkit-playsinline", "true");
-      video.setAttribute("muted", "");
-      video.setAttribute("autoplay", "");
-      video.setAttribute("loop", "");
+    window.addEventListener("resize", throttledResize, { passive: true });
+    window.addEventListener("orientationchange", handleOrientationChange, { passive: true });
 
-      // Performance optimizations for zero lag
-      video.preload = "auto";
-      video.poster = "";
-      video.loading = "eager";
-      video.crossOrigin = "anonymous";
-
-      video.style.transition = "none";
-      video.style.animation = "none";
-      video.style.willChange = "auto";
-      video.style.backfaceVisibility = "hidden";
-      video.style.perspective = "1000px";
-      video.style.transformStyle = "preserve-3d";
-
-      // Slight blur on slow connections
-      if ("connection" in navigator) {
-        const connection = navigator.connection;
-        if (connection && (connection.effectiveType === "2g" || connection.effectiveType === "3g")) {
-          video.style.filter = "blur(0.5px)";
-        }
-      }
-
-      // Minimal resize handling to reduce lag
-      let resizeTimeout;
-      const throttledResize = () => {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(() => {
-          calculateLayout();
-          adjustVideoFit();
-        }, 300);
-      };
-
-      const handleOrientationChange = () => {
-        setTimeout(() => {
-          calculateLayout();
-          adjustVideoFit();
-        }, 500);
-      };
-
-      window.addEventListener("resize", throttledResize, { passive: true });
-      window.addEventListener("orientationchange", handleOrientationChange, { passive: true });
-
-      // Force video load before playback
-      const forceVideoLoad = () => {
-        return new Promise((resolve) => {
-          if (video.readyState >= 3) {
-            resolve();
-            return;
-          }
-          const checkLoad = () => {
-            if (video.readyState >= 3) {
-              resolve();
-            } else {
-              setTimeout(checkLoad, 50);
-            }
-          };
-          video.addEventListener("canplaythrough", resolve, { once: true });
-          video.addEventListener("loadeddata", checkLoad, { once: true });
-          video.load();
-        });
-      };
-
-      // Play video with autoplay fallback for user gesture requirements
-      const playVideo = async () => {
-        try {
-          await forceVideoLoad();
-          await new Promise((resolve) => setTimeout(resolve, 150));
-          await video.play();
-        } catch {
-          const enableVideo = async () => {
-            try {
-              await forceVideoLoad();
-              await video.play();
-              document.removeEventListener("click", enableVideo);
-              document.removeEventListener("touchstart", enableVideo);
-              document.removeEventListener("scroll", enableVideo);
-            } catch (err) {
-              console.log("Video play fallback:", err);
-            }
-          };
-          document.addEventListener("click", enableVideo, { once: true });
-          document.addEventListener("touchstart", enableVideo, { once: true });
-          document.addEventListener("scroll", enableVideo, { once: true });
-        }
-      };
-
-      const playTimer = setTimeout(playVideo, 400);
-
-      return () => {
-        window.removeEventListener("resize", throttledResize);
-        window.removeEventListener("orientationchange", handleOrientationChange);
-        clearTimeout(resizeTimeout);
-        clearTimeout(playTimer);
-      };
-    }
+    return () => {
+      window.removeEventListener("resize", throttledResize);
+      window.removeEventListener("orientationchange", handleOrientationChange);
+      clearTimeout(resizeTimeout);
+    };
   }, []);
 
   return (
@@ -257,7 +148,7 @@ export default function HeroSection() {
       {/* Transparent Fixed Header / Navbar rendered outside overflow-hidden viewport */}
       <Navbar />
 
-      {/* 1. Full-Viewport Cinematic Video Section */}
+      {/* 1. Full-Viewport Automatic Hero Image Slider (Sequence 1–4, No Dots / Arrows) */}
       <section
         id="hero-viewport"
         className="relative w-full overflow-hidden bg-black flex flex-col justify-between"
@@ -266,51 +157,41 @@ export default function HeroSection() {
           minHeight: isSmallScreen ? "320px" : "480px",
         }}
       >
-        {/* Optimized Video Background with Performance Attributes */}
+        {/* High-Resolution Responsive Slider */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <video
-            ref={videoRef}
-            src="/videos/home.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            poster=""
-            controls={false}
-            crossOrigin="anonymous"
-            loading="eager"
-            disablePictureInPicture
-            disableRemotePlayback
-            x-webkit-airplay="deny"
-            aria-hidden="true"
-            className="w-full h-full object-cover"
-            style={{
-              objectFit: "cover",
-              objectPosition: "center center",
-              transform: "translateZ(0)",
-              backfaceVisibility: "hidden",
-              willChange: "auto",
-              WebkitTransform: "translateZ(0)",
-              WebkitBackfaceVisibility: "hidden",
-              imageRendering: "optimizeSpeed",
-              transformStyle: "preserve-3d",
-              perspective: "1000px",
-              transition: "none",
-              animation: "none",
-            }}
-          >
-            <source src="/videos/home.mp4" type="video/mp4" />
-          </video>
+          {HERO_SLIDES.map((slide, idx) => {
+            const isActive = idx === currentSlide;
+            return (
+              <div
+                key={slide.src}
+                className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
+                  isActive
+                    ? "opacity-100 scale-100 z-10"
+                    : "opacity-0 scale-105 z-0 pointer-events-none"
+                }`}
+              >
+                <Image
+                  src={slide.src}
+                  alt={slide.alt}
+                  fill
+                  priority={idx === 0}
+                  loading="eager"
+                  quality={95}
+                  sizes="100vw"
+                  className="object-cover object-center"
+                />
+              </div>
+            );
+          })}
           {/* Ambient subtle vignette for luxury contrast and white navbar readability */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/35 pointer-events-none" />
+          <div className="absolute inset-0 z-20 bg-gradient-to-b from-black/50 via-transparent to-black/35 pointer-events-none" />
         </div>
       </section>
 
       {/* 2. Hero Content Section (Positioned Directly Below Hero Video) */}
       <section
         id="hero-intro"
-        className="relative w-full bg-[#FFF6F6] text-[#103430] py-14 sm:py-18 md:py-24 px-4 sm:px-6 lg:px-8 border-b border-[#e2d8c7] z-10 overflow-hidden"
+        className="relative w-full bg-[#cd9932] text-[#ffffff] py-14 sm:py-18 md:py-24 px-4 sm:px-6 lg:px-8 border-b border-[#ffffff]/25 z-10 overflow-hidden"
       >
         {/* Ambient Resort Background with White Light Overlay */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
@@ -321,26 +202,26 @@ export default function HeroSection() {
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-[#FFF6F6]/75 pointer-events-none" />
-          <div className="absolute inset-0 bg-stone-900/5 pointer-events-none" />
+          <div className="absolute inset-0 bg-[#cd9932]/65 pointer-events-none" />
+          <div className="absolute inset-0 bg-[rgba(30,25,18,0.28)] pointer-events-none" />
         </div>
 
         <div className="max-w-4xl mx-auto text-center flex flex-col items-center relative z-10">
           {/* Eyebrow Accent */}
           <div className="flex items-center justify-center gap-3 sm:gap-4 mb-4 sm:mb-5">
-            <span className="w-10 sm:w-14 h-[2px] bg-[#103430]" aria-hidden="true" />
+            <span className="w-10 sm:w-14 h-[2px] bg-[#ffffff]" aria-hidden="true" />
             <span
-              className="text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#103430]"
+              className="text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#ffffff]"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
             >
               WELCOME TO OREN KASAULI
             </span>
-            <span className="w-10 sm:w-14 h-[2px] bg-[#103430]" aria-hidden="true" />
+            <span className="w-10 sm:w-14 h-[2px] bg-[#ffffff]" aria-hidden="true" />
           </div>
 
           {/* H1 Main Heading with Zero-Layout-Shift Typewriter */}
           <h1
-            className="font-serif text-[#103430] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide uppercase leading-tight mb-4 sm:mb-5 max-w-4xl select-none"
+            className="font-serif text-[#ffffff] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide uppercase leading-tight mb-4 sm:mb-5 max-w-4xl select-none"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             {/* Screen reader full text */}
@@ -352,7 +233,7 @@ export default function HeroSection() {
               {/* Zero-width cursor container guarantees 0px horizontal layout shift */}
               {!shouldReduceMotion && (
                 <span className="inline-block w-0 relative align-middle" aria-hidden="true">
-                  <span className="absolute left-0.5 sm:left-1 top-1/2 -translate-y-1/2 w-[2px] sm:w-[3px] h-[0.8em] bg-white rounded-full animate-pulse" />
+                  <span className="absolute left-0.5 sm:left-1 top-1/2 -translate-y-1/2 w-[2px] sm:w-[3px] h-[0.8em] bg-[#b88524] rounded-full animate-pulse" />
                 </span>
               )}
               {/* Invisible ghost remainder locks width, height, and line wraps */}
@@ -366,7 +247,7 @@ export default function HeroSection() {
 
           {/* Hero Lead Paragraph - Reduced Font Size for Better Hierarchy */}
           <p
-            className="font-sans text-xs sm:text-sm md:text-base text-[#103430] font-normal max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 tracking-normal"
+            className="font-sans text-xs sm:text-sm md:text-base text-[#ffffff] font-normal max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 tracking-normal"
             style={{ fontFamily: "var(--font-manrope), sans-serif" }}
           >
             Discover a mountain retreat where beautiful valley views, thoughtful comforts and warm hospitality come together. Experience the charm of Kasauli with a stay designed for relaxation, connection and memorable moments.
@@ -379,7 +260,7 @@ export default function HeroSection() {
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full font-bold uppercase whitespace-nowrap text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border-2 border-[#103430] shadow-[0_4px_18px_rgba(16, 52, 48,0.35)] hover:shadow-[0_8px_24px_rgba(16, 52, 48,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 px-6 sm:px-8 md:px-10 py-3 sm:py-3.5 md:py-4 text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.16em] text-center overflow-hidden"
+              className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full font-bold uppercase whitespace-nowrap text-[#b88524] bg-[#ffffff] hover:bg-white/90 border-2 border-[#ffffff] shadow-[0_4px_18px_rgba(255,255,255,0.35)] hover:shadow-[0_8px_24px_rgba(255,255,255,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 px-6 sm:px-8 md:px-10 py-3 sm:py-3.5 md:py-4 text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.16em] text-center overflow-hidden"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               aria-label="Book Your Stay at OREN Kasauli"
             >
@@ -388,13 +269,13 @@ export default function HeroSection() {
                 aria-hidden="true"
               />
               <span className="relative z-10">BOOK YOUR STAY</span>
-              <ArrowUpRight className="relative z-10 w-4 h-4 text-[#FFF6F6] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="relative z-10 w-4 h-4 text-[#b88524] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
             {/* Secondary CTA: EXPLORE OREN */}
             <a
               href="#about"
-              className="w-full sm:w-auto relative inline-flex items-center justify-center rounded-full font-bold uppercase whitespace-nowrap text-[#103430] hover:text-[#FFF6F6] bg-transparent hover:bg-[#103430] border-2 border-[#103430] transition-all duration-300 px-6 sm:px-8 md:px-10 py-3 sm:py-3.5 md:py-4 text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.16em] text-center hover:shadow-[0_4px_16px_rgba(16, 52, 48,0.25)] hover:-translate-y-0.5 active:translate-y-0"
+              className="w-full sm:w-auto relative inline-flex items-center justify-center rounded-full font-bold uppercase whitespace-nowrap text-[#ffffff] hover:text-[#b88524] bg-transparent hover:bg-[#ffffff] border-2 border-[#ffffff] transition-all duration-300 px-6 sm:px-8 md:px-10 py-3 sm:py-3.5 md:py-4 text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.16em] text-center hover:shadow-[0_4px_16px_rgba(255,255,255,0.25)] hover:-translate-y-0.5 active:translate-y-0"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               aria-label="Explore OREN Kasauli"
             >

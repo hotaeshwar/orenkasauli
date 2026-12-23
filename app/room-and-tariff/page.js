@@ -472,12 +472,12 @@ export default function RoomAndTariffPage() {
   const ghostFacilitiesRemainder = FACILITIES_HEADING.slice(facilitiesCharIndex);
 
   return (
-    <div className="relative min-h-screen w-full bg-[#FFF6F6] text-[#103430] overflow-x-hidden">
+    <div className="relative min-h-screen w-full bg-[#cd9932] text-[#ffffff] overflow-x-hidden">
       {/* Navigation Bar */}
       <Navbar />
 
       {/* Sleek, Compact Top Hero Banner with Background Image (room.jpg) — Dark Elegant Scrim */}
-      <section className="relative min-h-[200px] sm:min-h-[220px] md:min-h-[250px] flex items-center justify-center pt-24 sm:pt-28 md:pt-32 pb-8 sm:pb-10 px-4 overflow-hidden border-b border-[#e2d8c7] bg-black">
+      <section className="relative min-h-[200px] sm:min-h-[220px] md:min-h-[250px] flex items-center justify-center pt-24 sm:pt-28 md:pt-32 pb-8 sm:pb-10 px-4 overflow-hidden border-b border-[#ffffff]/25 bg-black">
         {/* Background room.jpg with Ambient Dark Overlay */}
         <div className="absolute inset-0 z-0 select-none overflow-hidden pointer-events-none" aria-hidden="true">
           <Image
@@ -501,7 +501,7 @@ export default function RoomAndTariffPage() {
           >
             <span>{currentHeadingText}</span>
             <span
-              className="inline-block w-[2.5px] sm:w-[3.5px] h-[0.8em] bg-white ml-2 animate-pulse align-middle"
+              className="inline-block w-[2.5px] sm:w-[3.5px] h-[0.8em] bg-[#b88524] ml-2 animate-pulse align-middle"
               aria-hidden="true"
             />
           </h1>
@@ -509,7 +509,7 @@ export default function RoomAndTariffPage() {
       </section>
 
       {/* Main Ladder-Type Cardless Showcase Section */}
-      <section className="relative w-full bg-[#FFF6F6] pt-10 sm:pt-14 md:pt-16 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 xl:px-12 overflow-hidden">
+      <section className="relative w-full bg-[#cd9932] pt-10 sm:pt-14 md:pt-16 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 xl:px-12 overflow-hidden">
         {/* Ambient Resort Background with White Light Overlay */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <Image
@@ -519,20 +519,20 @@ export default function RoomAndTariffPage() {
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-[#FFF6F6]/75 pointer-events-none" />
-          <div className="absolute inset-0 bg-stone-900/5 pointer-events-none" />
+          <div className="absolute inset-0 bg-[#cd9932]/65 pointer-events-none" />
+          <div className="absolute inset-0 bg-[rgba(30,25,18,0.28)] pointer-events-none" />
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
           {/* Rooms & Suites Narrative Story — Below Header without Capsule, Green Text in Span */}
           <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16 md:mb-20 px-4">
             <span
-              className="block text-[#103430] text-sm sm:text-base md:text-lg font-medium leading-relaxed tracking-wide text-center"
+              className="block text-[#ffffff] text-sm sm:text-base md:text-lg font-medium leading-relaxed tracking-wide text-center"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
             >
               Every stay has its own story. Choose from thoughtfully designed rooms and suites, each offering comfort and a beautiful connection with the surrounding hills. From cosy attic rooms and valley-facing balconies to private jacuzzis and plunge pool experiences, discover a room that suits the way you want to unwind.
             </span>
-            <div className="w-16 h-[2px] bg-[#103430] mx-auto mt-6 rounded-full" aria-hidden="true" />
+            <div className="w-16 h-[2px] bg-[#ffffff] mx-auto mt-6 rounded-full" aria-hidden="true" />
           </div>
           {/* 8 Rooms in a Proper Cardless Ladder Layout (Alternating Staggered Steps) */}
           <div className="space-y-16 sm:space-y-24 md:space-y-32 lg:space-y-40">
@@ -561,7 +561,7 @@ export default function RoomAndTariffPage() {
                   >
                     {/* Room Title in Pure Editorial Typography (Cardless) */}
                     <h2
-                      className="font-serif text-[#103430] text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-wide leading-tight mb-2 uppercase break-words"
+                      className="font-serif text-[#ffffff] text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-medium tracking-wide leading-tight mb-2 uppercase break-words"
                       style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                     >
                       {room.title}
@@ -569,7 +569,7 @@ export default function RoomAndTariffPage() {
 
                     {/* Total Rooms Count in High-Contrast Spruce Green */}
                     <div
-                      className="text-sm sm:text-base font-semibold text-[#103430] tracking-wide mb-3 sm:mb-4"
+                      className="text-sm sm:text-base font-semibold text-[#ffffff] tracking-wide mb-3 sm:mb-4"
                       style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                     >
                       Total Rooms: {room.totalRooms}
@@ -577,7 +577,7 @@ export default function RoomAndTariffPage() {
 
                     {/* Description Paragraph */}
                     <p
-                      className="text-xs sm:text-sm md:text-[15px] text-[#103430]/85 leading-relaxed font-normal tracking-wide mb-5 sm:mb-6"
+                      className="text-xs sm:text-sm md:text-[15px] text-[#ffffff]/85 leading-relaxed font-normal tracking-wide mb-5 sm:mb-6"
                       style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                     >
                       {room.description}
@@ -585,7 +585,7 @@ export default function RoomAndTariffPage() {
 
                     {/* Key Amenities Title */}
                     <h3
-                      className="text-sm sm:text-base md:text-lg font-medium text-[#103430] mb-3 tracking-tight"
+                      className="text-sm sm:text-base md:text-lg font-medium text-[#ffffff] mb-3 tracking-tight"
                       style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                     >
                       Key Amenities:
@@ -596,11 +596,11 @@ export default function RoomAndTariffPage() {
                       {room.amenities.map((amenity, aIdx) => (
                         <div
                           key={aIdx}
-                          className="flex items-center gap-2.5 text-xs sm:text-sm text-[#103430]/85"
+                          className="flex items-center gap-2.5 text-xs sm:text-sm text-[#ffffff]/85"
                           style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                         >
                           <span
-                            className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#103430] text-white flex items-center justify-center flex-shrink-0 shadow-sm"
+                            className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#ffffff] text-white flex items-center justify-center flex-shrink-0 shadow-sm"
                             aria-hidden="true"
                           >
                             <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 stroke-[3]" />
@@ -616,7 +616,7 @@ export default function RoomAndTariffPage() {
                         href={BOOKING_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group relative inline-flex items-center justify-center gap-2.5 rounded-full font-semibold uppercase whitespace-nowrap text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_4px_16px_rgba(16, 52, 48,0.35)] hover:shadow-[0_8px_24px_rgba(16, 52, 48,0.55)] hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 active:scale-95 transition-all duration-300 px-7 sm:px-8 py-2.5 sm:py-3 text-xs sm:text-sm tracking-[0.14em] cursor-pointer select-none w-full sm:w-auto text-center overflow-hidden"
+                        className="group relative inline-flex items-center justify-center gap-2.5 rounded-full font-semibold uppercase whitespace-nowrap text-[#b88524] bg-[#ffffff] hover:bg-white/90 border border-[#ffffff] shadow-[0_4px_16px_rgba(255,255,255,0.35)] hover:shadow-[0_8px_24px_rgba(255,255,255,0.55)] hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 active:scale-95 transition-all duration-300 px-7 sm:px-8 py-2.5 sm:py-3 text-xs sm:text-sm tracking-[0.14em] cursor-pointer select-none w-full sm:w-auto text-center overflow-hidden"
                         style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                         aria-label={`Book ${room.title} (opens booking engine)`}
                       >
@@ -626,7 +626,7 @@ export default function RoomAndTariffPage() {
                           aria-hidden="true"
                         />
                         <span className="relative z-10">BOOK YOUR ROOM NOW</span>
-                        <ArrowUpRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[#FFF6F6]" />
+                        <ArrowUpRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[#b88524]" />
                       </a>
                     </div>
                   </motion.div>
@@ -706,7 +706,7 @@ export default function RoomAndTariffPage() {
       </section>
 
       {/* BEST SERVICES & ROOM FACILITIES WITH AUTOMATIC GALLERY CAROUSEL */}
-      <section className="relative py-16 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-[#FFF6F6] text-[#103430] overflow-hidden border-t border-[#e2d8c7]">
+      <section className="relative py-16 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-[#cd9932] text-[#ffffff] overflow-hidden border-t border-[#ffffff]/25">
         {/* Ambient Resort Background with Darkened Soft Overlay */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <Image
@@ -716,29 +716,29 @@ export default function RoomAndTariffPage() {
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-[#FFF6F6]/75 pointer-events-none" />
-          <div className="absolute inset-0 bg-stone-900/5 pointer-events-none" />
+          <div className="absolute inset-0 bg-[#cd9932]/65 pointer-events-none" />
+          <div className="absolute inset-0 bg-[rgba(30,25,18,0.28)] pointer-events-none" />
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
           {/* Header */}
           <div className="flex flex-col items-center text-center mb-10 sm:mb-14">
             <div className="inline-flex items-center justify-center gap-2 sm:gap-3 mb-2.5 sm:mb-3">
-              <span className="w-6 sm:w-10 h-[1.5px] bg-[#103430]" />
-              <span className="text-[11px] sm:text-xs md:text-sm font-semibold tracking-[0.22em] text-[#103430] uppercase font-sans">
+              <span className="w-6 sm:w-10 h-[1.5px] bg-[#ffffff]" />
+              <span className="text-[11px] sm:text-xs md:text-sm font-semibold tracking-[0.22em] text-[#ffffff] uppercase font-sans">
                 BEST SERVICES FROM OREN KASAULI HOTEL
               </span>
-              <span className="w-6 sm:w-10 h-[1.5px] bg-[#103430]" />
+              <span className="w-6 sm:w-10 h-[1.5px] bg-[#ffffff]" />
             </div>
             <h2
-              className="font-serif text-[#103430] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight select-none"
+              className="font-serif text-[#ffffff] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight select-none"
               style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
             >
               <span className="sr-only">{FACILITIES_HEADING}</span>
               <span aria-hidden="true" className="inline relative">
                 <span>{currentFacilitiesHeading}</span>
                 <span className="inline-block w-0 relative align-middle">
-                  <span className="absolute left-0.5 sm:left-1 top-1/2 -translate-y-1/2 w-[2px] sm:w-[3px] h-[0.8em] bg-[#103430] rounded-full animate-pulse" />
+                  <span className="absolute left-0.5 sm:left-1 top-1/2 -translate-y-1/2 w-[2px] sm:w-[3px] h-[0.8em] bg-[#ffffff] rounded-full animate-pulse" />
                 </span>
                 {ghostFacilitiesRemainder && (
                   <span className="opacity-0 select-none pointer-events-none">
@@ -756,13 +756,13 @@ export default function RoomAndTariffPage() {
               return (
                 <div
                   key={idx}
-                  className="group relative p-4 sm:p-5 rounded-2xl bg-white/85 hover:bg-white border border-[#e5dccf] hover:border-[#103430]/30 shadow-sm hover:shadow-md transition-all duration-300 flex items-start gap-3 sm:gap-3.5"
+                  className="group relative p-4 sm:p-5 rounded-2xl bg-white/85 hover:bg-[#cd9932] border border-[#ffffff]/25 hover:border-[#ffffff]/30 shadow-sm hover:shadow-md transition-all duration-300 flex items-start gap-3 sm:gap-3.5"
                 >
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#103430]/10 border border-[#103430]/20 flex items-center justify-center flex-shrink-0 text-[#103430] group-hover:scale-105 group-hover:bg-[#103430] group-hover:text-white transition-all duration-300">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#ffffff]/10 border border-[#ffffff]/20 flex items-center justify-center flex-shrink-0 text-[#ffffff] group-hover:scale-105 group-hover:bg-[#ffffff] group-hover:text-white transition-all duration-300">
                     <IconComp className="w-4 h-4 sm:w-5 sm:h-5 text-current" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-[#103430] text-xs sm:text-sm font-medium leading-relaxed">
+                    <p className="text-[#ffffff] text-xs sm:text-sm font-medium leading-relaxed">
                       {facility.text}
                     </p>
                   </div>
@@ -782,13 +782,13 @@ export default function RoomAndTariffPage() {
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto relative inline-flex items-center justify-center rounded-full font-semibold uppercase whitespace-nowrap text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_4px_20px_rgba(16, 52, 48,0.4)] hover:shadow-[0_8px_28px_rgba(16, 52, 48,0.6)] hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-95 transition-all duration-300 px-8 sm:px-10 py-3.5 sm:py-4 text-xs sm:text-sm tracking-[0.16em] text-center overflow-hidden cursor-pointer"
+              className="w-full sm:w-auto relative inline-flex items-center justify-center rounded-full font-semibold uppercase whitespace-nowrap text-[#b88524] bg-[#ffffff] hover:bg-white/90 border border-[#ffffff] shadow-[0_4px_20px_rgba(255,255,255,0.4)] hover:shadow-[0_8px_28px_rgba(255,255,255,0.6)] hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-95 transition-all duration-300 px-8 sm:px-10 py-3.5 sm:py-4 text-xs sm:text-sm tracking-[0.16em] text-center overflow-hidden cursor-pointer"
             >
               <span>BOOK YOUR STAY NOW</span>
             </a>
             <Link
               href="/"
-              className="w-full sm:w-auto relative inline-flex items-center justify-center rounded-full font-medium uppercase whitespace-nowrap text-[#103430] hover:text-[#0b2421] bg-white/70 hover:bg-white border border-[#103430]/25 shadow-sm transition-all duration-300 px-7 sm:px-8 py-3 sm:py-3.5 text-xs sm:text-sm tracking-[0.16em] text-center"
+              className="w-full sm:w-auto relative inline-flex items-center justify-center rounded-full font-medium uppercase whitespace-nowrap text-[#ffffff] hover:text-white/85 bg-[#b88524]/90 hover:bg-[#cd9932] border border-[#ffffff]/25 shadow-sm transition-all duration-300 px-7 sm:px-8 py-3 sm:py-3.5 text-xs sm:text-sm tracking-[0.16em] text-center"
             >
               <span>BACK TO HOME</span>
             </Link>

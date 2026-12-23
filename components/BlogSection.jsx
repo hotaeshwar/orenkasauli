@@ -292,7 +292,7 @@ export default function BlogSection() {
   }, [selectedPost]);
 
   return (
-    <section className="relative w-full bg-[#FFF6F6] text-[#103430] pt-8 sm:pt-10 md:pt-12 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 xl:px-12 border-t border-[#e2d8c7] overflow-hidden">
+    <section className="relative w-full bg-[#cd9932] text-[#ffffff] pt-8 sm:pt-10 md:pt-12 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 xl:px-12 border-t border-[#ffffff]/25 overflow-hidden">
       {/* Ambient Resort Background with White Light Overlay */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <div data-gsap="parallax" data-parallax-speed="-8" className="absolute inset-0 w-full h-[120%] -top-[10%]">
@@ -304,8 +304,8 @@ export default function BlogSection() {
             className="object-cover object-center scale-105"
           />
         </div>
-        <div className="absolute inset-0 bg-[#FFF6F6]/75 pointer-events-none" />
-        <div className="absolute inset-0 bg-stone-900/5 pointer-events-none" />
+        <div className="absolute inset-0 bg-[#cd9932]/65 pointer-events-none" />
+        <div className="absolute inset-0 bg-[rgba(30,25,18,0.28)] pointer-events-none" />
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
@@ -313,22 +313,22 @@ export default function BlogSection() {
         <div className="flex flex-col items-center text-center mb-10 sm:mb-14">
           <div className="flex items-center justify-center gap-3 sm:gap-4 mb-3 sm:mb-4">
             <span
-              className="w-10 sm:w-14 h-[2px] bg-[#103430] rounded-full flex-shrink-0"
+              className="w-10 sm:w-14 h-[2px] bg-[#ffffff] rounded-full flex-shrink-0"
               aria-hidden="true"
             />
             <span
-              className="text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#103430]"
+              className="text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#ffffff]"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
             >
               KASAULI TRAVEL STORIES
             </span>
             <span
-              className="w-10 sm:w-14 h-[2px] bg-[#103430] rounded-full flex-shrink-0"
+              className="w-10 sm:w-14 h-[2px] bg-[#ffffff] rounded-full flex-shrink-0"
               aria-hidden="true"
             />
           </div>
           <h2
-            className="font-serif text-[#103430] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight select-none"
+            className="font-serif text-[#ffffff] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight select-none"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             {/* Screen reader full text */}
@@ -340,7 +340,7 @@ export default function BlogSection() {
               {/* Zero-width cursor container guarantees 0px horizontal layout shift */}
               {!shouldReduceMotion && (
                 <span className="inline-block w-0 relative align-middle" aria-hidden="true">
-                  <span className="absolute left-0.5 sm:left-1 top-1/2 -translate-y-1/2 w-[2px] sm:w-[3px] h-[0.8em] bg-[#103430] rounded-full animate-pulse" />
+                  <span className="absolute left-0.5 sm:left-1 top-1/2 -translate-y-1/2 w-[2px] sm:w-[3px] h-[0.8em] bg-[#ffffff] rounded-full animate-pulse" />
                 </span>
               )}
               {/* Invisible ghost remainder locks width, height, and line wraps */}
@@ -370,7 +370,7 @@ export default function BlogSection() {
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 onClick={() => setSelectedPost(post)}
-                className="group cursor-pointer rounded-2xl sm:rounded-3xl bg-white border border-[#e2d8c7] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_36px_rgba(16,52,48,0.18)] hover:border-[#103430]/60 transition-all duration-300 flex flex-col overflow-hidden will-change-transform"
+                className="group cursor-pointer rounded-2xl sm:rounded-3xl bg-[#b88524] border border-[#ffffff]/25 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_36px_rgba(255,255,255,0.18)] hover:border-[#ffffff]/60 transition-all duration-300 flex flex-col overflow-hidden will-change-transform"
               >
                 {/* 1. Image on Top with Subtle Zoom on Hover */}
                 <div
@@ -392,19 +392,19 @@ export default function BlogSection() {
                 <div className="p-5 sm:p-6 md:p-7 flex-1 flex flex-col justify-between">
                   <div>
                     {/* Read time and Category line */}
-                    <div className="flex items-center justify-between text-[11px] sm:text-xs text-[#103430] font-semibold tracking-wider uppercase mb-2">
+                    <div className="flex items-center justify-between text-[11px] sm:text-xs text-[#ffffff] font-semibold tracking-wider uppercase mb-2">
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#103430]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#ffffff]" />
                         {post.category}
                       </span>
-                      <span className="text-[#103430]/60 font-light lowercase tracking-normal">
+                      <span className="text-[#ffffff]/60 font-light lowercase tracking-normal">
                         {post.readTime}
                       </span>
                     </div>
 
                     {/* Attraction / Blog Name */}
                     <h3
-                      className="font-serif text-[#103430] group-hover:text-[#0b2421] text-xl sm:text-2xl font-normal leading-snug tracking-normal transition-colors duration-200 mb-3"
+                      className="font-serif text-[#ffffff] group-hover:text-white/85 text-xl sm:text-2xl font-normal leading-snug tracking-normal transition-colors duration-200 mb-3"
                       style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                     >
                       {post.title}
@@ -412,7 +412,7 @@ export default function BlogSection() {
 
                     {/* Excerpt with Montserrat */}
                     <p
-                      className="text-xs sm:text-sm text-[#103430]/80 line-clamp-3 leading-relaxed font-light tracking-wide"
+                      className="text-xs sm:text-sm text-[#ffffff]/80 line-clamp-3 leading-relaxed font-light tracking-wide"
                       style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                     >
                       {post.excerpt}
@@ -420,15 +420,15 @@ export default function BlogSection() {
                   </div>
 
                   {/* Bottom "Read Story" CTA Button */}
-                  <div className="pt-5 sm:pt-6 mt-4 border-t border-[#e2d8c7]/80 flex items-center justify-between">
+                  <div className="pt-5 sm:pt-6 mt-4 border-t border-[#ffffff]/25/80 flex items-center justify-between">
                     <span
-                      className="text-xs sm:text-[13px] font-semibold text-[#103430] group-hover:text-[#0b2421] inline-flex items-center gap-1.5 tracking-wider uppercase transition-colors"
+                      className="text-xs sm:text-[13px] font-semibold text-[#ffffff] group-hover:text-white/85 inline-flex items-center gap-1.5 tracking-wider uppercase transition-colors"
                       style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                     >
                       <span>READ FULL STORY</span>
                       <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </span>
-                    <div className="w-8 h-8 rounded-full bg-[#FFF6F6] group-hover:bg-[#103430] group-hover:text-white flex items-center justify-center text-[#103430] transition-colors border border-[#e2d8c7]">
+                    <div className="w-8 h-8 rounded-full bg-[#cd9932] group-hover:bg-[#ffffff] group-hover:text-white flex items-center justify-center text-[#ffffff] transition-colors border border-[#ffffff]/25">
                       <ArrowUpRight className="w-4 h-4" />
                     </div>
                   </div>
@@ -458,7 +458,7 @@ export default function BlogSection() {
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent="true"
-              className="relative w-full max-w-3xl h-[88vh] sm:h-[85vh] max-h-[88vh] bg-[#FFF6F6] text-[#103430] rounded-2xl sm:rounded-3xl shadow-[0_20px_60px_rgba(16, 52, 48,0.25)] border border-[#e2d8c7] overflow-hidden flex flex-col my-auto"
+              className="relative w-full max-w-3xl h-[88vh] sm:h-[85vh] max-h-[88vh] bg-[#cd9932] text-[#ffffff] rounded-2xl sm:rounded-3xl shadow-[0_20px_60px_rgba(255,255,255,0.25)] border border-[#ffffff]/25 overflow-hidden flex flex-col my-auto"
             >
               {/* Modal Top Header with Close Button */}
               <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20">
@@ -496,25 +496,25 @@ export default function BlogSection() {
                 </div>
 
                 {/* Article Body Content — Signature Green Text Palette */}
-                <div className="p-5 sm:p-7 md:p-9 space-y-6 text-[#103430]">
+                <div className="p-5 sm:p-7 md:p-9 space-y-6 text-[#ffffff]">
                   {/* Modal Header Title in Signature Green */}
                   <div>
                     <h2
-                      className="font-serif text-[#103430] text-2xl sm:text-3xl md:text-4xl font-medium leading-tight"
+                      className="font-serif text-[#ffffff] text-2xl sm:text-3xl md:text-4xl font-medium leading-tight"
                       style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                     >
                       {selectedPost.title}
                     </h2>
-                    <div className="w-16 h-[2px] bg-[#103430] rounded-full mt-3" aria-hidden="true" />
+                    <div className="w-16 h-[2px] bg-[#ffffff] rounded-full mt-3" aria-hidden="true" />
                   </div>
                   {/* Highlights Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-[#103430]/5 border border-[#103430]/15">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-[#ffffff]/5 border border-[#ffffff]/15">
                     {selectedPost.highlights.map((h, i) => (
                       <div key={i} className="flex flex-col">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#103430]">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#ffffff]">
                           {h.label}
                         </span>
-                        <span className="text-xs sm:text-sm font-semibold text-[#103430] mt-0.5">
+                        <span className="text-xs sm:text-sm font-semibold text-[#ffffff] mt-0.5">
                           {h.value}
                         </span>
                       </div>
@@ -522,7 +522,7 @@ export default function BlogSection() {
                   </div>
 
                   {/* Paragraphs in Signature Green */}
-                  <div className="space-y-4 font-sans text-sm sm:text-base text-[#103430] leading-relaxed">
+                  <div className="space-y-4 font-sans text-sm sm:text-base text-[#ffffff] leading-relaxed">
                     {selectedPost.fullContent.map((paragraph, pIdx) => {
                       // Format "How to Reach Kasauli Toy Train Boarding Point?" or "Location:" sections with bold styling
                       if (paragraph.includes("\n")) {
@@ -530,12 +530,12 @@ export default function BlogSection() {
                         return (
                           <div
                             key={pIdx}
-                            className="p-4 sm:p-5 rounded-2xl bg-[#103430]/5 border border-[#103430]/20 space-y-2 mt-4"
+                            className="p-4 sm:p-5 rounded-2xl bg-[#ffffff]/5 border border-[#ffffff]/20 space-y-2 mt-4"
                           >
-                            <h4 className="font-semibold text-[#103430] text-sm sm:text-base">
+                            <h4 className="font-semibold text-[#ffffff] text-sm sm:text-base">
                               {parts[0]}
                             </h4>
-                            <p className="text-[#103430]/90 text-xs sm:text-sm">
+                            <p className="text-[#ffffff]/90 text-xs sm:text-sm">
                               {parts.slice(1).join(" ")}
                             </p>
                           </div>
@@ -544,14 +544,14 @@ export default function BlogSection() {
 
                       if (paragraph.startsWith("Location:") || paragraph.startsWith("Start Point/End Point:")) {
                         return (
-                          <p key={pIdx} className="font-medium text-[#103430] bg-[#103430]/5 p-3 sm:p-4 rounded-xl border border-[#103430]/15">
+                          <p key={pIdx} className="font-medium text-[#b88524] bg-[#ffffff]/5 p-3 sm:p-4 rounded-xl border border-[#ffffff]/15">
                             {paragraph}
                           </p>
                         );
                       }
 
                       return (
-                        <p key={pIdx} className="text-[#103430]/90">
+                        <p key={pIdx} className="text-[#ffffff]/90">
                           {paragraph}
                         </p>
                       );
@@ -559,10 +559,10 @@ export default function BlogSection() {
                   </div>
 
                   {/* Modal Footer / Close Action - Media-Responsive */}
-                  <div className="pt-5 sm:pt-6 border-t border-[#e2d8c7] flex justify-end">
+                  <div className="pt-5 sm:pt-6 border-t border-[#ffffff]/25 flex justify-end">
                     <button
                       onClick={() => setSelectedPost(null)}
-                      className="group relative w-full sm:w-auto px-8 py-3 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_4px_16px_rgba(16, 52, 48,0.35)] hover:shadow-[0_8px_24px_rgba(16, 52, 48,0.55)] hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 active:scale-95 transition-all duration-300 cursor-pointer text-center overflow-hidden"
+                      className="group relative w-full sm:w-auto px-8 py-3 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#b88524] bg-[#ffffff] hover:bg-white/90 border border-[#ffffff] shadow-[0_4px_16px_rgba(255,255,255,0.35)] hover:shadow-[0_8px_24px_rgba(255,255,255,0.55)] hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 active:scale-95 transition-all duration-300 cursor-pointer text-center overflow-hidden"
                       style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                     >
                       <span

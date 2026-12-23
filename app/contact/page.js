@@ -52,12 +52,12 @@ export default function ContactPage() {
   const currentHeadingText = TYPEWRITER_TEXT.slice(0, charIndex);
 
   return (
-    <div className="relative min-h-screen w-full bg-[#FFF6F6] text-[#103430] overflow-x-hidden selection:bg-[#103430] selection:text-white">
+    <div className="relative min-h-screen w-full bg-[#cd9932] text-[#ffffff] overflow-x-hidden selection:bg-[#ffffff] selection:text-white">
       {/* Navigation Bar */}
       <Navbar />
 
       {/* Sleek, Compact Top Hero Banner with contacttop.jpg & Light Backdrop */}
-      <section className="relative min-h-[220px] sm:min-h-[250px] md:min-h-[280px] flex items-center justify-center pt-24 sm:pt-28 md:pt-32 pb-6 sm:pb-8 px-4 overflow-hidden border-b border-[#e5dccf] bg-black">
+      <section className="relative min-h-[220px] sm:min-h-[250px] md:min-h-[280px] flex items-center justify-center pt-24 sm:pt-28 md:pt-32 pb-6 sm:pb-8 px-4 overflow-hidden border-b border-[#ffffff]/25 bg-black">
         {/* Background contacttop.jpg with Rich Dark Overlay */}
         <div className="absolute inset-0 z-0 select-none overflow-hidden pointer-events-none" aria-hidden="true">
           <Image
@@ -81,7 +81,7 @@ export default function ContactPage() {
           >
             <span>{currentHeadingText}</span>
             <span
-              className="inline-block w-[2.5px] sm:w-[3.5px] h-[0.8em] bg-white ml-2 animate-pulse align-middle"
+              className="inline-block w-[2.5px] sm:w-[3.5px] h-[0.8em] bg-[#b88524] ml-2 animate-pulse align-middle"
               aria-hidden="true"
             />
           </h1>
@@ -89,7 +89,7 @@ export default function ContactPage() {
       </section>
 
       {/* Main Contact Section — Warm Ivory Background with galler12.jpg & White Light Overlay */}
-      <main className="relative w-full bg-[#FFF6F6] pt-8 sm:pt-10 md:pt-12 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 xl:px-12 border-t border-[#e5dccf] overflow-hidden">
+      <main className="relative w-full bg-[#cd9932] pt-8 sm:pt-10 md:pt-12 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 xl:px-12 border-t border-[#ffffff]/25 overflow-hidden">
         {/* Ambient Resort Background with White Light Overlay */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <Image
@@ -99,8 +99,8 @@ export default function ContactPage() {
             sizes="100vw"
             className="object-cover object-center scale-105"
           />
-          <div className="absolute inset-0 bg-[#FFF6F6]/75 pointer-events-none" />
-          <div className="absolute inset-0 bg-stone-900/5 pointer-events-none" />
+          <div className="absolute inset-0 bg-[#cd9932]/65 pointer-events-none" />
+          <div className="absolute inset-0 bg-[rgba(30,25,18,0.28)] pointer-events-none" />
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
@@ -108,28 +108,28 @@ export default function ContactPage() {
           <div className="flex flex-col items-center text-center mb-10 sm:mb-12">
             <div className="flex items-center justify-center gap-3 sm:gap-4 mb-3 sm:mb-4">
               <span
-                className="w-10 sm:w-14 h-[2px] bg-[#103430] rounded-full flex-shrink-0"
+                className="w-10 sm:w-14 h-[2px] bg-[#ffffff] rounded-full flex-shrink-0"
                 aria-hidden="true"
               />
               <span
-                className="text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#103430]"
+                className="text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#ffffff]"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               >
                 GET IN TOUCH
               </span>
               <span
-                className="w-10 sm:w-14 h-[2px] bg-[#103430] rounded-full flex-shrink-0"
+                className="w-10 sm:w-14 h-[2px] bg-[#ffffff] rounded-full flex-shrink-0"
                 aria-hidden="true"
               />
             </div>
             <h2
-              className="font-serif text-[#103430] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight text-center select-none"
+              className="font-serif text-[#ffffff] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight text-center select-none"
               style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
             >
               We Are Here To Assist You
             </h2>
             <p
-              className="font-sans text-xs sm:text-sm md:text-base text-[#103430]/80 font-normal max-w-xl mx-auto leading-relaxed text-center mt-2.5 sm:mt-3"
+              className="font-sans text-xs sm:text-sm md:text-base text-[#ffffff]/80 font-normal max-w-xl mx-auto leading-relaxed text-center mt-2.5 sm:mt-3"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
             >
               Reach out directly for customized valley stays, corporate getaways, and authentic mountain dining experiences in Kasauli.
@@ -144,37 +144,37 @@ export default function ContactPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.6, delay: 0.05, ease: "easeOut" }}
-              className="group p-5 sm:p-6 rounded-2xl bg-white/90 border border-[#e2d8c7] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_28px_rgba(16,52,48,0.15)] hover:border-[#103430]/60 transition-all duration-300 flex flex-col justify-between"
+              className="group p-5 sm:p-6 rounded-2xl bg-[#b88524]/95 border border-[#ffffff]/25 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_28px_rgba(255,255,255,0.15)] hover:border-[#ffffff]/60 transition-all duration-300 flex flex-col justify-between"
             >
               <div className="flex items-center gap-3.5 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-[#103430]/10 border border-[#103430]/25 flex items-center justify-center flex-shrink-0 text-[#103430] group-hover:scale-110 group-hover:border-[#103430] transition-all duration-300 shadow-sm">
-                  <Phone className="w-4 h-4 text-[#103430]" />
+                <div className="w-10 h-10 rounded-xl bg-[#ffffff]/10 border border-[#ffffff]/25 flex items-center justify-center flex-shrink-0 text-[#ffffff] group-hover:scale-110 group-hover:border-[#ffffff] transition-all duration-300 shadow-sm">
+                  <Phone className="w-4 h-4 text-[#ffffff]" />
                 </div>
                 <div>
                   <span
-                    className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#103430] block"
+                    className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#ffffff] block"
                     style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                   >
                     Call Direct
                   </span>
                   <h3
-                    className="font-serif text-[#103430] text-base sm:text-lg font-normal leading-snug"
+                    className="font-serif text-[#ffffff] text-base sm:text-lg font-normal leading-snug"
                     style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                   >
                     Phone Reservations
                   </h3>
                 </div>
               </div>
-              <div className="flex flex-col space-y-1 text-xs sm:text-[13px] text-[#103430]/85 pt-1">
+              <div className="flex flex-col space-y-1 text-xs sm:text-[13px] text-[#ffffff]/85 pt-1">
                 <a
                   href="tel:+919816012171"
-                  className="hover:text-[#0b2421] hover:underline transition-colors font-medium tracking-wide"
+                  className="hover:text-white/85 hover:underline transition-colors font-medium tracking-wide"
                 >
                   +91 98160 12171
                 </a>
                 <a
                   href="tel:+919816355576"
-                  className="hover:text-[#0b2421] hover:underline transition-colors font-medium tracking-wide"
+                  className="hover:text-white/85 hover:underline transition-colors font-medium tracking-wide"
                 >
                   +91 98163 55576
                 </a>
@@ -187,37 +187,37 @@ export default function ContactPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-              className="group p-5 sm:p-6 rounded-2xl bg-white/90 border border-[#e2d8c7] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_28px_rgba(16,52,48,0.15)] hover:border-[#103430]/60 transition-all duration-300 flex flex-col justify-between"
+              className="group p-5 sm:p-6 rounded-2xl bg-[#b88524]/95 border border-[#ffffff]/25 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_28px_rgba(255,255,255,0.15)] hover:border-[#ffffff]/60 transition-all duration-300 flex flex-col justify-between"
             >
               <div className="flex items-center gap-3.5 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-[#103430]/10 border border-[#103430]/25 flex items-center justify-center flex-shrink-0 text-[#103430] group-hover:scale-110 group-hover:border-[#103430] transition-all duration-300 shadow-sm">
-                  <Mail className="w-4 h-4 text-[#103430]" />
+                <div className="w-10 h-10 rounded-xl bg-[#ffffff]/10 border border-[#ffffff]/25 flex items-center justify-center flex-shrink-0 text-[#ffffff] group-hover:scale-110 group-hover:border-[#ffffff] transition-all duration-300 shadow-sm">
+                  <Mail className="w-4 h-4 text-[#ffffff]" />
                 </div>
                 <div>
                   <span
-                    className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#103430] block"
+                    className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#ffffff] block"
                     style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                   >
                     Email Inquiries
                   </span>
                   <h3
-                    className="font-serif text-[#103430] text-base sm:text-lg font-normal leading-snug"
+                    className="font-serif text-[#ffffff] text-base sm:text-lg font-normal leading-snug"
                     style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                   >
                     Direct Messaging
                   </h3>
                 </div>
               </div>
-              <div className="flex flex-col space-y-1 text-xs sm:text-[13px] text-[#103430]/85 pt-1">
+              <div className="flex flex-col space-y-1 text-xs sm:text-[13px] text-[#ffffff]/85 pt-1">
                 <a
                   href="mailto:sales@oren.co.in"
-                  className="hover:text-[#0b2421] hover:underline transition-colors font-medium tracking-wide truncate"
+                  className="hover:text-white/85 hover:underline transition-colors font-medium tracking-wide truncate"
                 >
                   sales@oren.co.in
                 </a>
                 <a
                   href="mailto:booking@oren.co.in"
-                  className="hover:text-[#0b2421] hover:underline transition-colors font-medium tracking-wide truncate"
+                  className="hover:text-white/85 hover:underline transition-colors font-medium tracking-wide truncate"
                 >
                   booking@oren.co.in
                 </a>
@@ -230,35 +230,35 @@ export default function ContactPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-              className="group p-5 sm:p-6 rounded-2xl bg-white/90 border border-[#e2d8c7] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_28px_rgba(16,52,48,0.15)] hover:border-[#103430]/60 transition-all duration-300 flex flex-col justify-between"
+              className="group p-5 sm:p-6 rounded-2xl bg-[#b88524]/95 border border-[#ffffff]/25 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_28px_rgba(255,255,255,0.15)] hover:border-[#ffffff]/60 transition-all duration-300 flex flex-col justify-between"
             >
               <div className="flex items-center gap-3.5 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-[#103430]/10 border border-[#103430]/25 flex items-center justify-center flex-shrink-0 text-[#103430] group-hover:scale-110 group-hover:border-[#103430] transition-all duration-300 shadow-sm">
-                  <MapPin className="w-4 h-4 text-[#103430]" />
+                <div className="w-10 h-10 rounded-xl bg-[#ffffff]/10 border border-[#ffffff]/25 flex items-center justify-center flex-shrink-0 text-[#ffffff] group-hover:scale-110 group-hover:border-[#ffffff] transition-all duration-300 shadow-sm">
+                  <MapPin className="w-4 h-4 text-[#ffffff]" />
                 </div>
                 <div>
                   <span
-                    className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#103430] block"
+                    className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#ffffff] block"
                     style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                   >
                     Resort Location
                   </span>
                   <h3
-                    className="font-serif text-[#103430] text-base sm:text-lg font-normal leading-snug"
+                    className="font-serif text-[#ffffff] text-base sm:text-lg font-normal leading-snug"
                     style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                   >
                     Kasauli, Himachal
                   </h3>
                 </div>
               </div>
-              <p className="text-xs sm:text-[13px] text-[#103430]/75 leading-relaxed pt-1 font-light">
+              <p className="text-xs sm:text-[13px] text-[#ffffff]/80 leading-relaxed pt-1 font-light">
                 Dharampur - Kasauli Road, V.P.O. Sanawar, Solan - 173202
               </p>
               <a
                 href="https://maps.google.com/?q=OREN+KASAULI"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-[#103430]/8 hover:bg-[#103430] text-[#103430] hover:text-white text-[11px] font-semibold tracking-wide transition-colors"
+                className="mt-2 inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-[#ffffff]/8 hover:bg-[#ffffff] text-[#ffffff] hover:text-white text-[11px] font-semibold tracking-wide transition-colors"
               >
                 <MapPin className="w-3 h-3" />
                 <span>Open Google Map</span>
@@ -272,28 +272,28 @@ export default function ContactPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-              className="group p-5 sm:p-6 rounded-2xl bg-white/90 border border-[#e2d8c7] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_28px_rgba(16,52,48,0.15)] hover:border-[#103430]/60 transition-all duration-300 flex flex-col justify-between"
+              className="group p-5 sm:p-6 rounded-2xl bg-[#b88524]/95 border border-[#ffffff]/25 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_28px_rgba(255,255,255,0.15)] hover:border-[#ffffff]/60 transition-all duration-300 flex flex-col justify-between"
             >
               <div className="flex items-center gap-3.5 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-[#103430]/10 border border-[#103430]/25 flex items-center justify-center flex-shrink-0 text-[#103430] group-hover:scale-110 group-hover:border-[#103430] transition-all duration-300 shadow-sm">
-                  <Clock className="w-4 h-4 text-[#103430]" />
+                <div className="w-10 h-10 rounded-xl bg-[#ffffff]/10 border border-[#ffffff]/25 flex items-center justify-center flex-shrink-0 text-[#ffffff] group-hover:scale-110 group-hover:border-[#ffffff] transition-all duration-300 shadow-sm">
+                  <Clock className="w-4 h-4 text-[#ffffff]" />
                 </div>
                 <div>
                   <span
-                    className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#103430] block"
+                    className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#ffffff] block"
                     style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                   >
                     Front Desk
                   </span>
                   <h3
-                    className="font-serif text-[#103430] text-base sm:text-lg font-normal leading-snug"
+                    className="font-serif text-[#ffffff] text-base sm:text-lg font-normal leading-snug"
                     style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                   >
                     24/7 Assistance
                   </h3>
                 </div>
               </div>
-              <p className="text-xs sm:text-[13px] text-[#103430]/75 leading-relaxed pt-1 font-light">
+              <p className="text-xs sm:text-[13px] text-[#ffffff]/80 leading-relaxed pt-1 font-light">
                 Assisting guests round-the-clock for bookings, check-ins, and local travel.
               </p>
             </motion.div>
@@ -309,23 +309,23 @@ export default function ContactPage() {
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 flex flex-col"
             >
-              <div className="p-6 sm:p-8 md:p-9 rounded-2xl sm:rounded-3xl bg-white/90 border border-[#e2d8c7] shadow-[0_6px_28px_rgba(0,0,0,0.06)] h-full flex flex-col justify-between">
+              <div className="p-6 sm:p-8 md:p-9 rounded-2xl sm:rounded-3xl bg-[#b88524]/95 border border-[#ffffff]/25 shadow-[0_6px_28px_rgba(0,0,0,0.06)] h-full flex flex-col justify-between">
                 <div>
                   <div className="mb-5 sm:mb-6">
                     <span
-                      className="text-xs font-semibold uppercase tracking-[0.22em] text-[#103430] block mb-1.5"
+                      className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ffffff] block mb-1.5"
                       style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                     >
                       SEND A MESSAGE
                     </span>
                     <h3
-                      className="font-serif text-[#103430] text-2xl sm:text-3xl font-normal leading-tight"
+                      className="font-serif text-[#ffffff] text-2xl sm:text-3xl font-normal leading-tight"
                       style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                     >
                       Leave Us An Inquiry
                     </h3>
                     <p
-                      className="text-xs sm:text-sm text-[#103430]/75 mt-1 font-light tracking-wide"
+                      className="text-xs sm:text-sm text-[#ffffff]/80 mt-1 font-light tracking-wide"
                       style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                     >
                       Fill out the form below and our team will get back to you promptly.
@@ -351,10 +351,10 @@ export default function ContactPage() {
                       <div>
                         <label
                           htmlFor="name"
-                          className="block text-xs sm:text-[13px] font-medium text-[#103430] uppercase tracking-wider mb-1.5"
+                          className="block text-xs sm:text-[13px] font-medium text-[#ffffff] uppercase tracking-wider mb-1.5"
                           style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                         >
-                          Name <span className="text-[#103430] font-bold">*</span>
+                          Name <span className="text-[#ffffff] font-bold">*</span>
                         </label>
                         <input
                           type="text"
@@ -362,17 +362,17 @@ export default function ContactPage() {
                           name="name"
                           required
                           placeholder="Your Full Name"
-                          className="w-full px-4 py-2.5 sm:py-3 text-sm rounded-xl bg-[#FAF7F0] border border-[#e2d8c7] text-[#103430] placeholder-neutral-400 focus:outline-none focus:border-[#103430] focus:ring-2 focus:ring-[#103430]/20 transition-all duration-200 shadow-sm"
+                          className="w-full px-4 py-2.5 sm:py-3 text-sm rounded-xl bg-[#FAF7F0] border border-[#ffffff]/25 text-[#ffffff] placeholder-neutral-400 focus:outline-none focus:border-[#ffffff] focus:ring-2 focus:ring-[#ffffff]/20 transition-all duration-200 shadow-sm"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="email"
-                          className="block text-xs sm:text-[13px] font-medium text-[#103430] uppercase tracking-wider mb-1.5"
+                          className="block text-xs sm:text-[13px] font-medium text-[#ffffff] uppercase tracking-wider mb-1.5"
                           style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                         >
-                          E-Mail <span className="text-[#103430] font-bold">*</span>
+                          E-Mail <span className="text-[#ffffff] font-bold">*</span>
                         </label>
                         <input
                           type="email"
@@ -380,7 +380,7 @@ export default function ContactPage() {
                           name="email"
                           required
                           placeholder="your.email@example.com"
-                          className="w-full px-4 py-2.5 sm:py-3 text-sm rounded-xl bg-[#FAF7F0] border border-[#e2d8c7] text-[#103430] placeholder-neutral-400 focus:outline-none focus:border-[#103430] focus:ring-2 focus:ring-[#103430]/20 transition-all duration-200 shadow-sm"
+                          className="w-full px-4 py-2.5 sm:py-3 text-sm rounded-xl bg-[#FAF7F0] border border-[#ffffff]/25 text-[#ffffff] placeholder-neutral-400 focus:outline-none focus:border-[#ffffff] focus:ring-2 focus:ring-[#ffffff]/20 transition-all duration-200 shadow-sm"
                         />
                       </div>
                     </div>
@@ -390,10 +390,10 @@ export default function ContactPage() {
                       <div>
                         <label
                           htmlFor="phone"
-                          className="block text-xs sm:text-[13px] font-medium text-[#103430] uppercase tracking-wider mb-1.5"
+                          className="block text-xs sm:text-[13px] font-medium text-[#ffffff] uppercase tracking-wider mb-1.5"
                           style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                         >
-                          Phone Number <span className="text-[#103430] font-bold">*</span>
+                          Phone Number <span className="text-[#ffffff] font-bold">*</span>
                         </label>
                         <input
                           type="tel"
@@ -401,17 +401,17 @@ export default function ContactPage() {
                           name="phone"
                           required
                           placeholder="+91 98765 43210"
-                          className="w-full px-4 py-2.5 sm:py-3 text-sm rounded-xl bg-[#FAF7F0] border border-[#e2d8c7] text-[#103430] placeholder-neutral-400 focus:outline-none focus:border-[#103430] focus:ring-2 focus:ring-[#103430]/20 transition-all duration-200 shadow-sm"
+                          className="w-full px-4 py-2.5 sm:py-3 text-sm rounded-xl bg-[#FAF7F0] border border-[#ffffff]/25 text-[#ffffff] placeholder-neutral-400 focus:outline-none focus:border-[#ffffff] focus:ring-2 focus:ring-[#ffffff]/20 transition-all duration-200 shadow-sm"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="subject"
-                          className="block text-xs sm:text-[13px] font-medium text-[#103430] uppercase tracking-wider mb-1.5"
+                          className="block text-xs sm:text-[13px] font-medium text-[#ffffff] uppercase tracking-wider mb-1.5"
                           style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                         >
-                          Subject <span className="text-[#103430] font-bold">*</span>
+                          Subject <span className="text-[#ffffff] font-bold">*</span>
                         </label>
                         <input
                           type="text"
@@ -419,7 +419,7 @@ export default function ContactPage() {
                           name="subject"
                           required
                           placeholder="Reservation / Tariff / Inquiry"
-                          className="w-full px-4 py-2.5 sm:py-3 text-sm rounded-xl bg-[#FAF7F0] border border-[#e2d8c7] text-[#103430] placeholder-neutral-400 focus:outline-none focus:border-[#103430] focus:ring-2 focus:ring-[#103430]/20 transition-all duration-200 shadow-sm"
+                          className="w-full px-4 py-2.5 sm:py-3 text-sm rounded-xl bg-[#FAF7F0] border border-[#ffffff]/25 text-[#ffffff] placeholder-neutral-400 focus:outline-none focus:border-[#ffffff] focus:ring-2 focus:ring-[#ffffff]/20 transition-all duration-200 shadow-sm"
                         />
                       </div>
                     </div>
@@ -428,10 +428,10 @@ export default function ContactPage() {
                     <div>
                       <label
                         htmlFor="message"
-                        className="block text-xs sm:text-[13px] font-medium text-[#103430] uppercase tracking-wider mb-1.5"
+                        className="block text-xs sm:text-[13px] font-medium text-[#ffffff] uppercase tracking-wider mb-1.5"
                         style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                       >
-                        Message <span className="text-[#103430] font-bold">*</span>
+                        Message <span className="text-[#ffffff] font-bold">*</span>
                       </label>
                       <textarea
                         id="message"
@@ -439,7 +439,7 @@ export default function ContactPage() {
                         rows={4}
                         required
                         placeholder="Please share your dates, room requirements, or special requests..."
-                        className="w-full px-4 py-2.5 sm:py-3 text-sm rounded-xl bg-[#FAF7F0] border border-[#e2d8c7] text-[#103430] placeholder-neutral-400 focus:outline-none focus:border-[#103430] focus:ring-2 focus:ring-[#103430]/20 transition-all duration-200 shadow-sm resize-none"
+                        className="w-full px-4 py-2.5 sm:py-3 text-sm rounded-xl bg-[#FAF7F0] border border-[#ffffff]/25 text-[#ffffff] placeholder-neutral-400 focus:outline-none focus:border-[#ffffff] focus:ring-2 focus:ring-[#ffffff]/20 transition-all duration-200 shadow-sm resize-none"
                       />
                     </div>
 
@@ -447,7 +447,7 @@ export default function ContactPage() {
                     <div className="pt-2">
                       <button
                         type="submit"
-                        className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full font-semibold uppercase whitespace-nowrap text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_4px_18px_rgba(16, 52, 48,0.38)] hover:shadow-[0_8px_24px_rgba(16, 52, 48,0.6)] hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-95 transition-all duration-300 px-8 sm:px-10 py-3 sm:py-3.5 text-xs sm:text-sm tracking-[0.18em] cursor-pointer overflow-hidden"
+                        className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full font-semibold uppercase whitespace-nowrap text-[#b88524] bg-[#ffffff] hover:bg-white/90 border border-[#ffffff] shadow-[0_4px_18px_rgba(255,255,255,0.38)] hover:shadow-[0_8px_24px_rgba(255,255,255,0.6)] hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-95 transition-all duration-300 px-8 sm:px-10 py-3 sm:py-3.5 text-xs sm:text-sm tracking-[0.18em] cursor-pointer overflow-hidden"
                         style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                       >
                         <span
@@ -455,7 +455,7 @@ export default function ContactPage() {
                           aria-hidden="true"
                         />
                         <span className="relative z-10">SEND MESSAGE</span>
-                        <Send className="relative z-10 w-4 h-4 ml-1 text-[#FFF6F6] transition-transform duration-300 group-hover:translate-x-1" />
+                        <Send className="relative z-10 w-4 h-4 ml-1 text-[#b88524] transition-transform duration-300 group-hover:translate-x-1" />
                       </button>
                     </div>
                   </form>
@@ -471,11 +471,11 @@ export default function ContactPage() {
               transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 flex flex-col"
             >
-              <div className="relative w-full h-full min-h-[460px] sm:min-h-[500px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#e2d8c7] shadow-[0_6px_28px_rgba(0,0,0,0.06)] bg-white/90 flex flex-col">
+              <div className="relative w-full h-full min-h-[460px] sm:min-h-[500px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#ffffff]/25 shadow-[0_6px_28px_rgba(0,0,0,0.06)] bg-[#b88524]/95 flex flex-col">
                 {/* Sleek Floating Location Pill */}
-                <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-10 pointer-events-none bg-white/95 backdrop-blur-md px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-neutral-200/90 shadow-[0_2px_12px_rgba(0,0,0,0.08)] flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-[#103430]" />
-                  <span className="text-[11px] sm:text-xs font-semibold text-[#103430] tracking-wider uppercase">
+                <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-10 pointer-events-none bg-[#cd9932]/95 backdrop-blur-md px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-neutral-200/90 shadow-[0_2px_12px_rgba(0,0,0,0.08)] flex items-center gap-2">
+                  <MapPin className="w-3.5 h-3.5 text-[#ffffff]" />
+                  <span className="text-[11px] sm:text-xs font-semibold text-[#ffffff] tracking-wider uppercase">
                     OREN KASAULI
                   </span>
                 </div>
@@ -485,10 +485,10 @@ export default function ContactPage() {
                   href="https://maps.google.com/?q=OREN+KASAULI"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 bg-white/95 hover:bg-white backdrop-blur-md px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-neutral-200/90 shadow-[0_2px_12px_rgba(0,0,0,0.08)] flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-[#103430] hover:text-[#0b2421] transition-all group"
+                  className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 bg-[#cd9932]/95 hover:bg-[#cd9932] backdrop-blur-md px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-neutral-200/90 shadow-[0_2px_12px_rgba(0,0,0,0.08)] flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-[#ffffff] hover:text-white/85 transition-all group"
                 >
                   <span>Get Directions</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-[#103430]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-[#ffffff]" />
                 </a>
 
                 {/* Google Maps Responsive Iframe */}
@@ -505,8 +505,8 @@ export default function ContactPage() {
                 />
 
                 {/* Bottom Route & Transit Highlights */}
-                <div className="p-3.5 sm:p-4 bg-white/95 border-t border-[#e2d8c7] flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-[#103430]/80">
-                  <span className="font-medium text-[#103430]">
+                <div className="p-3.5 sm:p-4 bg-[#cd9932]/95 border-t border-[#ffffff]/25 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-[#ffffff]/80">
+                  <span className="font-medium text-[#ffffff]">
                     • Dharampur: 10 km
                   </span>
                   <span>• Kalka Rly Stn: 35 km</span>

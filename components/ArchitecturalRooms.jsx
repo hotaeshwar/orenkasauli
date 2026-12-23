@@ -219,7 +219,7 @@ export default function ArchitecturalRooms() {
       id="rooms"
       ref={sectionRef}
       suppressHydrationWarning
-      className="relative w-full min-h-[720px] lg:min-h-[800px] py-16 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 xl:px-12 overflow-hidden z-10 bg-[#FFF6F6] text-[#103430] border-t border-[#e2d8c7]"
+      className="relative w-full min-h-[720px] lg:min-h-[800px] py-16 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 xl:px-12 overflow-hidden z-10 bg-[#cd9932] text-[#ffffff] border-t border-[#ffffff]/25"
     >
       {/* ======================================================== */}
       {/* AUTOMATIC CINEMATIC BACKGROUND REFLECTING ACTIVE ROOM    */}
@@ -251,11 +251,11 @@ export default function ArchitecturalRooms() {
 
         {/* Protective ambient gradient scrim keeping text & controls 100% readable while richly reflecting the active room */}
         <div
-          className={`absolute inset-0 bg-gradient-to-r from-[#FFF6F6]/80 via-[#FFF6F6]/65 to-[#FFF6F6]/45 transition-opacity duration-500 pointer-events-none ${
+          className={`absolute inset-0 bg-gradient-to-r from-[#cd9932]/85 via-[#cd9932]/75 to-[#cd9932]/55 transition-opacity duration-500 pointer-events-none ${
             isPaused ? "opacity-75" : "opacity-90"
           }`}
         />
-        <div className="absolute inset-0 bg-black/10 pointer-events-none" />
+        <div className="absolute inset-0 bg-[rgba(30,25,18,0.28)] pointer-events-none" />
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
@@ -266,24 +266,24 @@ export default function ArchitecturalRooms() {
           {/* Eyebrow Label: STAY WITH A VIEW */}
           <div className="flex items-center justify-center gap-3 sm:gap-4 mb-3 sm:mb-4">
             <span
-              className="w-10 sm:w-14 h-[2px] bg-[#103430] rounded-full flex-shrink-0"
+              className="w-10 sm:w-14 h-[2px] bg-[#ffffff] rounded-full flex-shrink-0"
               aria-hidden="true"
             />
             <span
-              className="text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#103430]"
+              className="text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#ffffff]"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
             >
               STAY WITH A VIEW
             </span>
             <span
-              className="w-10 sm:w-14 h-[2px] bg-[#103430] rounded-full flex-shrink-0"
+              className="w-10 sm:w-14 h-[2px] bg-[#ffffff] rounded-full flex-shrink-0"
               aria-hidden="true"
             />
           </div>
 
           {/* Main Title: Find Your Perfect Stay in Kasauli */}
           <h2
-            className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight text-center break-words select-none text-[#103430]"
+            className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-wide leading-tight text-center break-words select-none text-[#ffffff]"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             <span className="sr-only">{TYPEWRITER_TEXT}</span>
@@ -294,7 +294,7 @@ export default function ArchitecturalRooms() {
                   className="inline-block w-0 relative align-middle"
                   aria-hidden="true"
                 >
-                  <span className="absolute left-0.5 sm:left-1 top-1/2 -translate-y-1/2 w-[2px] sm:w-[3px] h-[0.8em] bg-[#103430] rounded-full animate-pulse" />
+                  <span className="absolute left-0.5 sm:left-1 top-1/2 -translate-y-1/2 w-[2px] sm:w-[3px] h-[0.8em] bg-[#ffffff] rounded-full animate-pulse" />
                 </span>
               )}
               {ghostRemainder && (
@@ -328,7 +328,7 @@ export default function ArchitecturalRooms() {
                 className="w-full"
               >
                 {/* Room Image Card */}
-                <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-[0_16px_40px_-8px_rgba(16,52,48,0.25)] border border-white/60 mb-4">
+                <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-[0_16px_40px_-8px_rgba(255,255,255,0.25)] border border-white/60 mb-4">
                   <Image
                     src={activeRoom.image}
                     alt={activeRoom.alt}
@@ -345,13 +345,13 @@ export default function ArchitecturalRooms() {
                   {/* Room Title & Count */}
                   <div className="flex items-center justify-between mb-1.5">
                     <h3
-                      className="font-serif text-2xl sm:text-3xl font-medium tracking-wide text-[#103430] leading-tight"
+                      className="font-serif text-2xl sm:text-3xl font-medium tracking-wide text-[#ffffff] leading-tight"
                       style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                     >
                       {activeRoom.title}
                     </h3>
                     <span
-                      className="text-[10px] sm:text-xs uppercase tracking-widest font-semibold text-[#103430]/70 flex-shrink-0"
+                      className="text-[10px] sm:text-xs uppercase tracking-widest font-semibold text-[#ffffff]/75 flex-shrink-0"
                       style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                     >
                       {activeRoom.count}
@@ -360,7 +360,7 @@ export default function ArchitecturalRooms() {
 
                   {/* Tagline */}
                   <p
-                    className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] mb-2.5 text-[#103430]/80"
+                    className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] mb-2.5 text-[#ffffff]/80"
                     style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                   >
                     {activeRoom.tagline}
@@ -368,7 +368,7 @@ export default function ArchitecturalRooms() {
 
                   {/* Description */}
                   <p
-                    className="font-sans text-xs sm:text-sm leading-relaxed font-normal mb-5 text-[#103430]/90 line-clamp-3"
+                    className="font-sans text-xs sm:text-sm leading-relaxed font-normal mb-5 text-[#ffffff] line-clamp-3"
                     style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                   >
                     {activeRoom.description}
@@ -380,7 +380,7 @@ export default function ArchitecturalRooms() {
                       href={BOOKING_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/cta relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold uppercase text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_4px_16px_rgba(16,52,48,0.25)] active:scale-95 transition-all duration-300 text-xs tracking-[0.12em] cursor-pointer select-none overflow-hidden w-full"
+                      className="group/cta relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold uppercase text-[#b88524] bg-[#ffffff] hover:bg-white/90 border border-[#ffffff] shadow-[0_4px_16px_rgba(255,255,255,0.25)] active:scale-95 transition-all duration-300 text-xs tracking-[0.12em] cursor-pointer select-none overflow-hidden w-full"
                       style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                       aria-label={`Book ${activeRoom.title} now`}
                     >
@@ -389,16 +389,16 @@ export default function ArchitecturalRooms() {
                         aria-hidden="true"
                       />
                       <span className="relative z-10 whitespace-nowrap">BOOK NOW</span>
-                      <ArrowUpRight className="relative z-10 w-4 h-4 text-[#FFF6F6] flex-shrink-0" />
+                      <ArrowUpRight className="relative z-10 w-4 h-4 text-[#b88524] flex-shrink-0" />
                     </a>
 
                     <a
                       href="/room-and-tariff"
-                      className="group/more inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-semibold uppercase text-[#103430] bg-transparent border-2 border-[#103430] active:scale-95 transition-all duration-300 text-xs tracking-[0.12em] cursor-pointer select-none w-full"
+                      className="group/more inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-semibold uppercase text-[#ffffff] bg-transparent border-2 border-[#ffffff] active:scale-95 transition-all duration-300 text-xs tracking-[0.12em] cursor-pointer select-none w-full"
                       style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                       aria-label="Explore all rooms and tariff"
                     >
-                      <Eye className="w-4 h-4 text-[#103430] flex-shrink-0" />
+                      <Eye className="w-4 h-4 text-[#ffffff] flex-shrink-0" />
                       <span className="whitespace-nowrap">EXPLORE ALL ROOMS</span>
                     </a>
                   </div>
@@ -417,13 +417,13 @@ export default function ArchitecturalRooms() {
             {/* Category / Badge & Room Inventory Count */}
             <div className="flex items-center gap-2.5 mb-2 sm:mb-3">
               <span
-                className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#103430]"
+                className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#ffffff]"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               >
                 {activeRoom.badge}
               </span>
               <span
-                className="text-xs sm:text-sm uppercase tracking-widest font-semibold text-[#103430]"
+                className="text-xs sm:text-sm uppercase tracking-widest font-semibold text-[#ffffff]"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               >
                 • {activeRoom.count}
@@ -432,7 +432,7 @@ export default function ArchitecturalRooms() {
 
             {/* Room Title */}
             <h3
-              className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-wide leading-tight mb-2 text-[#103430]"
+              className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-wide leading-tight mb-2 text-[#ffffff]"
               style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
             >
               {activeRoom.title}
@@ -440,7 +440,7 @@ export default function ArchitecturalRooms() {
 
             {/* Tagline */}
             <p
-              className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] mb-4 sm:mb-5 text-[#103430]"
+              className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] mb-4 sm:mb-5 text-[#ffffff]"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
             >
               {activeRoom.tagline}
@@ -448,7 +448,7 @@ export default function ArchitecturalRooms() {
 
             {/* Description */}
             <p
-              className="font-sans text-sm sm:text-base leading-relaxed font-normal mb-6 sm:mb-8 max-w-xl text-[#103430]"
+              className="font-sans text-sm sm:text-base leading-relaxed font-normal mb-6 sm:mb-8 max-w-xl text-[#ffffff]"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
             >
               {activeRoom.description}
@@ -461,10 +461,10 @@ export default function ArchitecturalRooms() {
                 return (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#103430]/20 text-[#103430] shadow-sm hover:border-[#103430] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#b88524] border border-[#ffffff]/20 text-[#ffffff] shadow-sm hover:border-[#ffffff] transition-colors"
                     style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                   >
-                    <Icon className="w-3.5 h-3.5 text-[#103430] flex-shrink-0" />
+                    <Icon className="w-3.5 h-3.5 text-[#ffffff] flex-shrink-0" />
                     <span>{amenity.name}</span>
                   </span>
                 );
@@ -477,7 +477,7 @@ export default function ArchitecturalRooms() {
                 href={BOOKING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/cta relative inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-semibold uppercase text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] border border-[#103430] shadow-[0_4px_16px_rgba(16, 52, 48,0.25)] hover:shadow-[0_8px_24px_rgba(16, 52, 48,0.4)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 text-[13px] tracking-[0.14em] cursor-pointer select-none overflow-hidden text-center flex-1"
+                className="group/cta relative inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-semibold uppercase text-[#b88524] bg-[#ffffff] hover:bg-white/90 border border-[#ffffff] shadow-[0_4px_16px_rgba(255,255,255,0.25)] hover:shadow-[0_8px_24px_rgba(255,255,255,0.4)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 text-[13px] tracking-[0.14em] cursor-pointer select-none overflow-hidden text-center flex-1"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                 aria-label={`Book ${activeRoom.title} now`}
               >
@@ -486,16 +486,16 @@ export default function ArchitecturalRooms() {
                   aria-hidden="true"
                 />
                 <span className="relative z-10 whitespace-nowrap">BOOK NOW</span>
-                <ArrowUpRight className="relative z-10 w-4 h-4 text-[#FFF6F6] flex-shrink-0" />
+                <ArrowUpRight className="relative z-10 w-4 h-4 text-[#b88524] flex-shrink-0" />
               </a>
 
               <a
                 href="/room-and-tariff"
-                className="group/more relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold uppercase text-[#103430] hover:text-[#FFF6F6] bg-transparent hover:bg-[#103430] hover:border-[#103430] border-2 border-[#103430] shadow-sm hover:shadow-[0_4px_16px_rgba(16, 52, 48,0.25)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 text-[13px] tracking-[0.14em] cursor-pointer select-none text-center flex-1"
+                className="group/more relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold uppercase text-[#ffffff] hover:text-[#b88524] bg-transparent hover:bg-[#ffffff] hover:border-[#ffffff] border-2 border-[#ffffff] shadow-sm hover:shadow-[0_4px_16px_rgba(255,255,255,0.25)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 text-[13px] tracking-[0.14em] cursor-pointer select-none text-center flex-1"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                 aria-label="Explore all rooms and tariff"
               >
-                <Eye className="w-4 h-4 text-[#103430] group-hover/more:text-white transition-colors flex-shrink-0" />
+                <Eye className="w-4 h-4 text-[#ffffff] group-hover/more:text-white transition-colors flex-shrink-0" />
                 <span className="whitespace-nowrap">EXPLORE ALL ROOMS</span>
               </a>
             </div>
@@ -518,7 +518,7 @@ export default function ArchitecturalRooms() {
                 sizes="(max-width: 768px) 320px, 360px"
                 className="object-cover scale-125 brightness-110 saturate-150 transition-all duration-1000"
               />
-              <div className="absolute inset-0 bg-gradient-to-tr from-[#103430]/30 via-emerald-800/15 to-transparent mix-blend-overlay" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#ffffff]/30 via-emerald-800/15 to-transparent mix-blend-overlay" />
             </div>
 
             {/* Stacked Cards Deck Container — Pauses rotation while mouse is over */}
@@ -576,8 +576,8 @@ export default function ArchitecturalRooms() {
                         : undefined
                     }
                     onClick={!isTop ? () => handleSelectRoom(roomIdx) : () => setIsDetailsOpen(true)}
-                    className={`group/card absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_22px_48px_-10px_rgba(0,0,0,0.2),0_12px_28px_-6px_rgba(16,52,48,0.25),0_0_20px_rgba(255,255,255,0.4)] border border-white/80 ring-1 ring-[#103430]/20 transition-all duration-300 ${isTop
-                      ? "cursor-grab active:cursor-grabbing ring-2 ring-[#103430]/50 hover:ring-[#103430] hover:shadow-[0_28px_56px_-8px_rgba(16,52,48,0.35),0_14px_32px_rgba(16,52,48,0.25)]"
+                    className={`group/card absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_22px_48px_-10px_rgba(0,0,0,0.2),0_12px_28px_-6px_rgba(255,255,255,0.25),0_0_20px_rgba(255,255,255,0.4)] border border-white/80 ring-1 ring-[#ffffff]/20 transition-all duration-300 ${isTop
+                      ? "cursor-grab active:cursor-grabbing ring-2 ring-[#ffffff]/50 hover:ring-[#ffffff] hover:shadow-[0_28px_56px_-8px_rgba(255,255,255,0.35),0_14px_32px_rgba(255,255,255,0.25)]"
                       : "cursor-pointer"
                       }`}
                   >
@@ -642,20 +642,20 @@ export default function ArchitecturalRooms() {
         >
           <div
             data-lenis-prevent="true"
-            className="relative w-full max-w-2xl lg:max-w-3xl bg-[#FFF6F6] text-[#103430] rounded-2xl sm:rounded-3xl border border-[#103430]/25 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)] overflow-hidden h-[90vh] sm:h-[88vh] max-h-[90vh] flex flex-col my-auto"
+            className="relative w-full max-w-2xl lg:max-w-3xl bg-[#cd9932] text-[#ffffff] rounded-2xl sm:rounded-3xl border border-[#ffffff]/25 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)] overflow-hidden h-[90vh] sm:h-[88vh] max-h-[90vh] flex flex-col my-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-4 sm:p-6 border-b border-[#e2d8c7] bg-white/70">
+            <div className="flex items-center justify-between p-4 sm:p-6 border-b border-[#ffffff]/25 bg-[#b88524]/90">
               <div className="flex items-center gap-3">
                 <h4
                   id="modal-room-title"
-                  className="font-serif text-xl sm:text-2xl text-[#103430] font-medium tracking-wide truncate"
+                  className="font-serif text-xl sm:text-2xl text-[#ffffff] font-medium tracking-wide truncate"
                   style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                 >
                   {activeRoom.title}
                 </h4>
-                <span className="text-xs uppercase tracking-widest text-[#103430] font-bold hidden sm:inline-block">
+                <span className="text-xs uppercase tracking-widest text-[#ffffff] font-bold hidden sm:inline-block">
                   • {activeRoom.count}
                 </span>
               </div>
@@ -664,7 +664,7 @@ export default function ArchitecturalRooms() {
               <button
                 type="button"
                 onClick={() => setIsDetailsOpen(false)}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#103430]/25 hover:border-[#103430] bg-white hover:bg-[#103430]/10 text-[#103430] flex items-center justify-center transition-all duration-200 cursor-pointer"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#ffffff]/25 hover:border-[#ffffff] bg-[#b88524] hover:bg-[#ffffff]/10 text-[#ffffff] flex items-center justify-center transition-all duration-200 cursor-pointer"
                 aria-label="Close suite details"
               >
                 <X className="w-5 h-5" />
@@ -681,7 +681,7 @@ export default function ArchitecturalRooms() {
               }}
             >
               {/* High-res Room Preview Banner */}
-              <div className="relative w-full aspect-[16/9] min-h-[190px] sm:min-h-[240px] rounded-xl sm:rounded-2xl overflow-hidden bg-neutral-900 border border-[#e2d8c7] shadow-md">
+              <div className="relative w-full aspect-[16/9] min-h-[190px] sm:min-h-[240px] rounded-xl sm:rounded-2xl overflow-hidden bg-neutral-900 border border-[#ffffff]/25 shadow-md">
                 <Image
                   src={activeRoom.image}
                   alt={activeRoom.alt}
@@ -696,30 +696,30 @@ export default function ArchitecturalRooms() {
               {/* Tagline and Description */}
               <div>
                 <p
-                  className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#103430] font-bold mb-2"
+                  className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#ffffff] font-bold mb-2"
                   style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                 >
                   {activeRoom.tagline}
                 </p>
-                <p className="font-sans text-sm sm:text-base text-[#103430] leading-relaxed font-normal">
+                <p className="font-sans text-sm sm:text-base text-[#ffffff] leading-relaxed font-normal">
                   {activeRoom.description}
                 </p>
               </div>
 
               {/* The OREN Suites Narrative */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#103430]/[0.05] border border-[#103430]/20 text-[#103430] text-xs sm:text-sm leading-relaxed">
-                <p className="font-serif text-sm sm:text-base font-medium mb-1 text-[#103430]" style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}>
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#ffffff]/[0.05] border border-[#ffffff]/20 text-[#ffffff] text-xs sm:text-sm leading-relaxed">
+                <p className="font-serif text-sm sm:text-base font-medium mb-1 text-[#ffffff]" style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}>
                   Every Stay Has Its Own Story
                 </p>
-                <p className="font-normal text-[#103430]/90">
+                <p className="font-normal text-[#ffffff]">
                   Choose from thoughtfully designed rooms and suites, each offering comfort and a beautiful connection with the surrounding hills. From cosy attic rooms and valley-facing balconies to private jacuzzis and plunge pool experiences, discover a room that suits the way you want to unwind.
                 </p>
               </div>
 
               {/* Signature Amenities Grid */}
-              <div className="pt-2 border-t border-[#e2d8c7]">
+              <div className="pt-2 border-t border-[#ffffff]/25">
                 <h5
-                  className="text-xs uppercase tracking-[0.2em] text-[#103430] font-bold mb-4"
+                  className="text-xs uppercase tracking-[0.2em] text-[#ffffff] font-bold mb-4"
                   style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                 >
                   SIGNATURE SUITE AMENITIES
@@ -730,12 +730,12 @@ export default function ArchitecturalRooms() {
                     return (
                       <div
                         key={idx}
-                        className="flex items-center gap-3 p-3 rounded-xl bg-white border border-[#e2d8c7] shadow-sm"
+                        className="flex items-center gap-3 p-3 rounded-xl bg-[#b88524] border border-[#ffffff]/25 shadow-sm"
                       >
-                        <div className="w-8 h-8 rounded-lg bg-[#103430]/10 flex items-center justify-center text-[#103430] flex-shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-[#ffffff]/10 flex items-center justify-center text-[#ffffff] flex-shrink-0">
                           <Icon className="w-4 h-4" />
                         </div>
-                        <span className="text-xs sm:text-sm font-semibold text-[#103430]">
+                        <span className="text-xs sm:text-sm font-semibold text-[#ffffff]">
                           {item.name}
                         </span>
                       </div>
@@ -746,8 +746,8 @@ export default function ArchitecturalRooms() {
             </div>
 
             {/* Modal Sticky Footer CTA */}
-            <div className="p-4 sm:p-6 border-t border-[#e2d8c7] bg-white/70 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
-              <span className="text-xs text-[#103430]/70 font-medium tracking-wide">
+            <div className="p-4 sm:p-6 border-t border-[#ffffff]/25 bg-[#b88524]/90 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+              <span className="text-xs text-[#ffffff]/75 font-medium tracking-wide">
                 Best direct rates guaranteed with complimentary breakfast
               </span>
 
@@ -756,7 +756,7 @@ export default function ArchitecturalRooms() {
                   href={BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full font-semibold uppercase text-[#FFF6F6] bg-[#103430] hover:bg-[#0b2421] shadow-md hover:shadow-lg transition-all text-xs tracking-[0.14em]"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full font-semibold uppercase text-[#b88524] bg-[#ffffff] hover:bg-white/90 shadow-md hover:shadow-lg transition-all text-xs tracking-[0.14em]"
                   style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                 >
                   <span>RESERVE NOW</span>

@@ -76,12 +76,12 @@ export default function EventPage() {
   const currentHeadingText = TYPEWRITER_TEXT.slice(0, charIndex);
 
   return (
-    <div className="relative min-h-screen w-full bg-[#FFF6F6] text-[#103430] overflow-x-hidden selection:bg-[#103430] selection:text-white">
+    <div className="relative min-h-screen w-full bg-[#cd9932] text-[#ffffff] overflow-x-hidden selection:bg-[#ffffff] selection:text-white">
       {/* Navigation Bar */}
       <Navbar />
 
       {/* Top Hero Banner */}
-      <section className="relative min-h-[220px] sm:min-h-[250px] md:min-h-[280px] flex items-center justify-center pt-24 sm:pt-28 md:pt-32 pb-6 sm:pb-8 px-4 overflow-hidden border-b border-[#e5dccf] bg-black">
+      <section className="relative min-h-[220px] sm:min-h-[250px] md:min-h-[280px] flex items-center justify-center pt-24 sm:pt-28 md:pt-32 pb-6 sm:pb-8 px-4 overflow-hidden border-b border-[#ffffff]/25 bg-black">
         <div className="absolute inset-0 z-0 select-none overflow-hidden pointer-events-none" aria-hidden="true">
           <Image
             src="/images/gallery/topimage.jpg"
@@ -102,7 +102,7 @@ export default function EventPage() {
           >
             <span>{currentHeadingText}</span>
             <span
-              className="inline-block w-[2.5px] sm:w-[3.5px] h-[0.8em] bg-white ml-2 animate-pulse align-middle"
+              className="inline-block w-[2.5px] sm:w-[3.5px] h-[0.8em] bg-[#b88524] ml-2 animate-pulse align-middle"
               aria-hidden="true"
             />
           </h1>
@@ -115,23 +115,23 @@ export default function EventPage() {
           {/* Intro Header */}
           <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
             <div className="flex items-center justify-center gap-3 mb-3">
-              <span className="w-10 sm:w-14 h-[2px] bg-[#103430] rounded-full" aria-hidden="true" />
+              <span className="w-10 sm:w-14 h-[2px] bg-[#ffffff] rounded-full" aria-hidden="true" />
               <span
-                className="text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#103430]"
+                className="text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#ffffff]"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               >
                 CURATED EXPERIENCES
               </span>
-              <span className="w-10 sm:w-14 h-[2px] bg-[#103430] rounded-full" aria-hidden="true" />
+              <span className="w-10 sm:w-14 h-[2px] bg-[#ffffff] rounded-full" aria-hidden="true" />
             </div>
             <h2
-              className="font-serif text-2xl sm:text-3xl md:text-4xl font-medium text-[#103430] mb-4"
+              className="font-serif text-2xl sm:text-3xl md:text-4xl font-medium text-[#ffffff] mb-4"
               style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
             >
               Gatherings Framed by the Himalayas
             </h2>
             <p
-              className="text-xs sm:text-sm md:text-[15px] text-[#103430]/85 leading-relaxed"
+              className="text-xs sm:text-sm md:text-[15px] text-[#ffffff]/85 leading-relaxed"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
             >
               Whether you are planning an intimate family celebration, a serene corporate offsite, or a private starlit dinner, OREN Kasauli offers thoughtful spaces and bespoke hospitality.
@@ -149,7 +149,7 @@ export default function EventPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.55, delay: index * 0.1, ease: "easeOut" }}
-                  className="group bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-[#e2d8c7] shadow-[0_10px_30px_rgba(16,52,48,0.06)] hover:shadow-[0_18px_40px_rgba(16,52,48,0.14)] hover:border-[#103430]/40 transition-all duration-300 flex flex-col"
+                  className="group bg-[#b88524] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#ffffff]/25 shadow-[0_10px_30px_rgba(255,255,255,0.06)] hover:shadow-[0_18px_40px_rgba(255,255,255,0.14)] hover:border-[#ffffff]/40 transition-all duration-300 flex flex-col"
                 >
                   <div className="relative w-full aspect-[16/10] overflow-hidden bg-neutral-900">
                     <Image
@@ -160,7 +160,7 @@ export default function EventPage() {
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
-                    <div className="absolute top-3 left-3 w-9 h-9 rounded-full bg-white/95 backdrop-blur-md flex items-center justify-center text-[#103430] shadow-md">
+                    <div className="absolute top-3 left-3 w-9 h-9 rounded-full bg-[#cd9932]/95 backdrop-blur-md flex items-center justify-center text-[#ffffff] shadow-md">
                       <Icon className="w-4 h-4" />
                     </div>
                   </div>
@@ -168,33 +168,33 @@ export default function EventPage() {
                   <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between">
                     <div>
                       <span
-                        className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#103430]/70 block mb-1"
+                        className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#ffffff]/75 block mb-1"
                         style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                       >
                         {ev.subtitle}
                       </span>
                       <h3
-                        className="font-serif text-xl sm:text-2xl font-medium text-[#103430] mb-2.5 leading-snug"
+                        className="font-serif text-xl sm:text-2xl font-medium text-[#ffffff] mb-2.5 leading-snug"
                         style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                       >
                         {ev.title}
                       </h3>
                       <p
-                        className="text-xs sm:text-sm text-[#103430]/85 leading-relaxed mb-4"
+                        className="text-xs sm:text-sm text-[#ffffff]/85 leading-relaxed mb-4"
                         style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                       >
                         {ev.description}
                       </p>
                     </div>
 
-                    <ul className="space-y-1.5 pt-3 border-t border-[#e2d8c7]">
+                    <ul className="space-y-1.5 pt-3 border-t border-[#ffffff]/25">
                       {ev.highlights.map((item) => (
                         <li
                           key={item}
-                          className="flex items-center gap-2 text-xs font-medium text-[#103430]"
+                          className="flex items-center gap-2 text-xs font-medium text-[#ffffff]"
                           style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#103430] flex-shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#ffffff] flex-shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -206,20 +206,20 @@ export default function EventPage() {
           </div>
 
           {/* Bottom Inquiry Banner */}
-          <div className="bg-[#103430] text-[#FFF6F6] rounded-3xl p-6 sm:p-10 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_20px_50px_rgba(16,52,48,0.22)]">
+          <div className="bg-[#b88524] text-[#ffffff] border border-[#ffffff]/30 rounded-3xl p-6 sm:p-10 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
             <div className="text-center md:text-left max-w-xl">
-              <div className="inline-flex items-center gap-2 text-emerald-200 text-xs uppercase tracking-[0.22em] font-semibold mb-2">
+              <div className="inline-flex items-center gap-2 text-[#ffffff] text-xs uppercase tracking-[0.22em] font-semibold mb-2">
                 <Calendar className="w-4 h-4" />
                 <span>Plan Your Event</span>
               </div>
               <h3
-                className="font-serif text-2xl sm:text-3xl md:text-4xl font-medium text-white mb-2"
+                className="font-serif text-2xl sm:text-3xl md:text-4xl font-medium text-[#ffffff] mb-2"
                 style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               >
                 Let Us Tailor Your Celebration
               </h3>
               <p
-                className="text-xs sm:text-sm text-[#FFF6F6]/85 leading-relaxed"
+                className="text-xs sm:text-sm text-[#ffffff]/90 leading-relaxed"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               >
                 Reach out to our hospitality team for custom group bookings, dining arrangements, and event availability in Kasauli.
@@ -228,7 +228,7 @@ export default function EventPage() {
 
             <Link
               href="/contact"
-              className="group relative inline-flex items-center justify-center gap-2 px-7 sm:px-9 py-3.5 rounded-full font-semibold uppercase text-[#103430] bg-[#FFF6F6] hover:bg-white shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all duration-300 text-xs sm:text-sm tracking-[0.14em] whitespace-nowrap"
+              className="group relative inline-flex items-center justify-center gap-2 px-7 sm:px-9 py-3.5 rounded-full font-semibold uppercase text-[#b88524] bg-[#ffffff] hover:bg-[#b88628] shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all duration-300 text-xs sm:text-sm tracking-[0.14em] whitespace-nowrap"
               style={{ fontFamily: "var(--font-manrope), sans-serif" }}
             >
               <span>INQUIRE NOW</span>

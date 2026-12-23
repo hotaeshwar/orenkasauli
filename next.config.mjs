@@ -5,6 +5,7 @@ const nextConfig = {
   distDir: process.env.NODE_ENV === "production" ? "dist" : ".next",
   images: {
     unoptimized: true,
+    qualities: [75, 95],
   },
   experimental: {
     agentUpgrade: "security",

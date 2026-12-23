@@ -95,23 +95,23 @@ export default function WhatsAppBot() {
             exit={{ opacity: 0, y: 14, scale: 0.94 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             data-lenis-prevent="true"
-            className="mb-3 w-[calc(100vw-2rem)] max-w-[350px] sm:max-w-[370px] rounded-2xl sm:rounded-3xl bg-[#FFF6F6] border border-[#103430]/20 shadow-[0_20px_50px_rgba(16,52,48,0.28)] overflow-hidden flex flex-col"
+            className="mb-3 w-[calc(100vw-2rem)] max-w-[350px] sm:max-w-[370px] rounded-2xl sm:rounded-3xl bg-[#cd9932] border border-[#ffffff]/20 shadow-[0_20px_50px_rgba(255,255,255,0.28)] overflow-hidden flex flex-col"
           >
             {/* Header */}
-            <div className="bg-[#103430] text-white px-4 py-3.5 flex items-center justify-between">
+            <div className="bg-[#cd9932] text-[#ffffff] border-b border-[#ffffff]/25 px-4 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center relative">
-                  <Sparkles className="w-4 h-4 text-emerald-300" />
-                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#103430]" />
+                <div className="w-9 h-9 rounded-full bg-[#ffffff]/15 flex items-center justify-center relative">
+                  <Sparkles className="w-4 h-4 text-[#ffffff]" />
+                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#ffffff]" />
                 </div>
                 <div>
                   <h4
-                    className="text-sm font-semibold tracking-wide leading-tight"
+                    className="text-sm font-semibold tracking-wide leading-tight text-[#ffffff]"
                     style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                   >
                     OREN AI Concierge
                   </h4>
-                  <span className="text-[10px] text-emerald-200/90 block">
+                  <span className="text-[10px] text-[#ffffff]/80 block">
                     Instant WhatsApp Support
                   </span>
                 </div>
@@ -119,10 +119,10 @@ export default function WhatsAppBot() {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full hover:bg-[#ffffff]/15 flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close WhatsApp AI chat"
               >
-                <X className="w-4 h-4 text-white" />
+                <X className="w-4 h-4 text-[#ffffff]" />
               </button>
             </div>
 
@@ -130,7 +130,7 @@ export default function WhatsAppBot() {
             <div
               ref={scrollRef}
               data-lenis-prevent="true"
-              className="p-3.5 sm:p-4 space-y-3 max-h-[260px] overflow-y-auto overscroll-contain bg-[#FFF6F6]"
+              className="p-3.5 sm:p-4 space-y-3 max-h-[260px] overflow-y-auto overscroll-contain bg-[#cd9932]"
               style={{ WebkitOverflowScrolling: "touch" }}
             >
               {messages.map((msg, idx) => (
@@ -143,8 +143,8 @@ export default function WhatsAppBot() {
                   <div
                     className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed shadow-sm ${
                       msg.sender === "user"
-                        ? "bg-[#103430] text-white rounded-br-sm"
-                        : "bg-white text-[#103430] border border-[#e2d8c7] rounded-bl-sm"
+                        ? "bg-[#ffffff] text-[#b88524] font-medium rounded-br-sm"
+                        : "bg-[#b88524] text-[#ffffff] border border-[#ffffff]/25 rounded-bl-sm"
                     }`}
                     style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                   >
@@ -171,7 +171,7 @@ export default function WhatsAppBot() {
                     key={topic.id}
                     type="button"
                     onClick={() => handleTopicClick(topic)}
-                    className="px-2.5 py-1.5 rounded-full bg-white hover:bg-[#103430] text-[#103430] hover:text-white border border-[#103430]/20 text-[11px] font-medium transition-colors cursor-pointer shadow-sm"
+                    className="px-2.5 py-1.5 rounded-full bg-[#b88524] hover:bg-[#ffffff] text-[#ffffff] hover:text-white border border-[#ffffff]/20 text-[11px] font-medium transition-colors cursor-pointer shadow-sm"
                     style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                   >
                     {topic.label}
@@ -183,14 +183,14 @@ export default function WhatsAppBot() {
             {/* Custom Message Form -> Opens WhatsApp */}
             <form
               onSubmit={handleSend}
-              className="p-2.5 bg-white border-t border-[#e2d8c7] flex items-center gap-2"
+              className="p-2.5 bg-[#b88524] border-t border-[#ffffff]/25 flex items-center gap-2"
             >
               <input
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Type your message for WhatsApp..."
-                className="flex-1 px-3 py-2 rounded-full bg-[#FFF6F6] border border-[#103430]/15 text-xs text-[#103430] placeholder:text-[#103430]/50 focus:outline-none focus:border-[#103430]"
+                className="flex-1 px-3 py-2 rounded-full bg-[#cd9932] border border-[#ffffff]/15 text-xs text-[#ffffff] placeholder:text-[#ffffff]/50 focus:outline-none focus:border-[#ffffff]"
                 style={{ fontFamily: "var(--font-manrope), sans-serif" }}
               />
               <button

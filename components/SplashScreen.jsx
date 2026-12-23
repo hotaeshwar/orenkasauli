@@ -97,11 +97,11 @@ export default function SplashScreen() {
     <div
       id="oren-splash-screen"
       aria-label="OREN Kasauli Welcome Intro"
-      className="fixed inset-0 z-[9999] pointer-events-auto select-none overflow-hidden bg-[#FFF6F6]"
+      className="fixed inset-0 z-[9999] pointer-events-auto select-none overflow-hidden bg-[#cd9932]"
     >
       {/* Outer Dissolution Wrapper */}
       <motion.div
-        className="w-full h-full relative flex flex-col justify-between items-center px-4 sm:px-6 py-8 sm:py-12 md:py-16 overflow-hidden text-[#103430]"
+        className="w-full h-full relative flex flex-col justify-between items-center px-4 sm:px-6 py-8 sm:py-12 md:py-16 overflow-hidden text-[#ffffff]"
         initial={{ opacity: 1 }}
         animate={
           isWiping
@@ -137,13 +137,13 @@ export default function SplashScreen() {
             />
           </motion.div>
           {/* Frosted Ivory Scrim */}
-          <div className="absolute inset-0 bg-[#FFF6F6]/88 backdrop-blur-[5px] pointer-events-none" />
-          <div className="absolute inset-0 bg-stone-900/5 pointer-events-none" />
+          <div className="absolute inset-0 bg-[#cd9932]/65 backdrop-blur-[5px] pointer-events-none" />
+          <div className="absolute inset-0 bg-[rgba(30,25,18,0.28)] pointer-events-none" />
         </div>
 
         {/* Ambient Warm Golden-Emerald Radial Glow */}
         <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[650px] h-[450px] bg-[radial-gradient(circle_at_50%_50%,rgba(16,52,48,0.08)_0%,rgba(197,167,123,0.06)_40%,transparent_75%)] pointer-events-none blur-2xl z-[1]"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[650px] h-[450px] bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.08)_0%,rgba(197,167,123,0.06)_40%,transparent_75%)] pointer-events-none blur-2xl z-[1]"
           aria-hidden="true"
         />
 
@@ -152,16 +152,16 @@ export default function SplashScreen() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.05, ease: "easeOut" }}
-          className="z-10 flex items-center justify-center gap-3 text-[#103430]/75"
+          className="z-10 flex items-center justify-center gap-3 text-[#ffffff]/80"
         >
-          <span className="w-8 sm:w-12 h-[1px] bg-[#103430]/30" />
+          <span className="w-8 sm:w-12 h-[1px] bg-[#ffffff]/30" />
           <span
             className="text-[10px] sm:text-[11px] font-semibold tracking-[0.3em] uppercase"
             style={{ fontFamily: "var(--font-manrope), sans-serif" }}
           >
             Kasauli • Himachal Pradesh
           </span>
-          <span className="w-8 sm:w-12 h-[1px] bg-[#103430]/30" />
+          <span className="w-8 sm:w-12 h-[1px] bg-[#ffffff]/30" />
         </motion.div>
 
         {/* ======================================================== */}
@@ -186,7 +186,7 @@ export default function SplashScreen() {
               priority
               loading="eager"
               fetchPriority="high"
-              className="w-full h-full object-contain filter drop-shadow-[0_4px_24px_rgba(16,52,48,0.18)] select-none"
+              className="w-full h-full object-contain filter drop-shadow-[0_4px_24px_rgba(255,255,255,0.18)] select-none"
             />
             {/* Specular Shimmer Sweep Effect Across Logo */}
             <motion.div
@@ -203,7 +203,7 @@ export default function SplashScreen() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.15, ease: "easeOut" }}
-            className="font-serif text-[#103430] text-sm sm:text-base md:text-lg lg:text-xl tracking-[0.24em] sm:tracking-[0.28em] uppercase font-normal select-none drop-shadow-sm"
+            className="font-serif text-[#ffffff] text-sm sm:text-base md:text-lg lg:text-xl tracking-[0.24em] sm:tracking-[0.28em] uppercase font-normal select-none drop-shadow-sm"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             Explore to Luxury and Peace
@@ -214,7 +214,7 @@ export default function SplashScreen() {
             initial={{ scaleX: 0, opacity: 0 }}
             animate={{ scaleX: 1, opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-            className="w-16 sm:w-24 h-[1.5px] bg-[#103430]/35 rounded-full mt-3 sm:mt-4"
+            className="w-16 sm:w-24 h-[1.5px] bg-[#ffffff]/35 rounded-full mt-3 sm:mt-4"
             aria-hidden="true"
           />
 
@@ -228,22 +228,22 @@ export default function SplashScreen() {
             className="w-full max-w-xs sm:max-w-sm flex flex-col items-center mt-7 sm:mt-9"
           >
             {/* Status & Live Numerical Percentage Counter */}
-            <div className="w-full flex items-center justify-between text-[#103430]/75 font-sans font-medium text-[10px] sm:text-[11px] tracking-[0.22em] uppercase select-none mb-2 px-1">
+            <div className="w-full flex items-center justify-between text-[#ffffff]/80 font-sans font-medium text-[10px] sm:text-[11px] tracking-[0.22em] uppercase select-none mb-2 px-1">
               <span>Loading Experience</span>
-              <span ref={counterRef} className="tabular-nums font-semibold text-[#103430]">
+              <span ref={counterRef} className="tabular-nums font-semibold text-[#ffffff]">
                 0%
               </span>
             </div>
 
             {/* Progressive Loading Bar Track (0% -> 100%) */}
             <div
-              className="w-full h-[6px] sm:h-[7px] bg-[#103430]/15 border border-[#103430]/20 backdrop-blur-sm rounded-full overflow-hidden relative shadow-inner"
+              className="w-full h-[6px] sm:h-[7px] bg-[#ffffff]/15 border border-[#ffffff]/20 backdrop-blur-sm rounded-full overflow-hidden relative shadow-inner"
               aria-hidden="true"
             >
               <div
                 ref={progressBarRef}
                 style={{ width: "0%" }}
-                className="h-full bg-gradient-to-r from-[#103430] via-[#1f6359] to-[#103430] rounded-full shadow-[0_0_10px_rgba(16,52,48,0.45)]"
+                className="h-full bg-gradient-to-r from-[#ffffff] via-[#1f6359] to-[#ffffff] rounded-full shadow-[0_0_10px_rgba(255,255,255,0.45)]"
               />
             </div>
           </motion.div>
