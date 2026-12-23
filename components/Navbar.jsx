@@ -25,7 +25,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const activeHref = pathname;
+  const activeHref = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
 
   // Instant background appearance when user begins scrolling
   useEffect(() => {
